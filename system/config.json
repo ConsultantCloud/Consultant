@@ -30,7 +30,7 @@
     "message": "Ведутся технические работы. Попробуйте зайти позже."
   },
   "support": {
-    "enabled": false,
+    "enabled": true,
     "title": "Поддержать проект",
     "embed": "",
     "height": 560,
