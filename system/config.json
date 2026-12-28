@@ -35,7 +35,7 @@
     "embed": "",
     "height": 560,
     "donation": {
-      "enabled": false,
+      "enabled": true,
       "text": "Поддержать проект",
       "url": "",
       "amounts": [
