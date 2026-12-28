@@ -55,6 +55,8 @@ header{
   transition:.2s; text-decoration:none;
 }
 .header-btn:hover{background:var(--border); border-color:var(--muted);}
+/* The header button uses display:flex; preserve the native hidden state. */
+#openSupportBtn[hidden]{display:none!important;}
 .header-btn svg{width:22px; height:22px;}
 
 .main-container{
