@@ -55,25 +55,6 @@ header{
   transition:.2s; text-decoration:none;
 }
 .header-btn:hover{background:var(--border); border-color:var(--muted);}
-/* Movable support button: floats above the page and can collapse into a heart tab. */
-#openSupportBtn{
-  position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom, 0px));z-index:45;
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  padding:10px 14px;min-height:42px;border:1px solid #e5e5e5;border-radius:12px;
-  background:#fff;color:#171717;font:600 13px/1 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.14);touch-action:none;user-select:none;
-  cursor:grab;transition:background .18s,border-color .18s,box-shadow .18s,border-radius .18s,width .18s,padding .18s;
-}
-#openSupportBtn:hover{background:#f7f7f7;border-color:#d4d4d4;box-shadow:0 5px 18px rgba(0,0,0,.17);}
-#openSupportBtn:active{background:#eee;cursor:grabbing;}
-#openSupportBtn svg{width:18px;height:18px;flex:0 0 18px;stroke-width:1.8;}
-#openSupportBtn.is-collapsed{
-  right:0!important;width:44px;min-height:60px;height:60px;padding:10px 11px;
-  border-radius:14px 0 0 14px;border-right:0;gap:0;
-}
-#openSupportBtn.is-collapsed span{display:none;}
-#openSupportBtn[hidden]{display:none!important;}
-@media(max-width:600px){#openSupportBtn{right:12px;bottom:calc(14px + env(safe-area-inset-bottom, 0px));}}
 .header-btn svg{width:22px; height:22px;}
 
 .main-container{
@@ -521,8 +502,6 @@ html[data-scheme="light"] .user-avatar{background:var(--panel2); color:var(--tex
 .global-notice-card[data-type="important"] .global-notice-icon{color:#e5b93f}.global-notice-card[data-type="critical"] .global-notice-icon{color:#e05252}.global-notice-card[data-type="success"] .global-notice-icon{color:#2ecc71}
 .global-notice-actions{display:flex;flex-direction:column;gap:8px;margin:-6px 0 12px}.global-notice-action{display:block;text-align:center;text-decoration:none;padding:12px;border-radius:9px;font:600 14px system-ui;background:var(--btn-bg);color:var(--btn-text)}.global-notice-action.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
 .global-notice-card[data-type] .global-notice-icon{background:var(--panel2);color:var(--notice-color,#4a9eff)}.global-notice-card:before{content:none;display:none}
-#supportModal .support-extra-content{padding:14px 16px 16px;display:flex;flex-direction:column;gap:14px;min-width:0;overflow:hidden}.support-tabs{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px 0}.support-tab{appearance:none;border:1px solid var(--border);background:var(--panel2);color:var(--muted);border-radius:9px;padding:9px 13px;font:inherit;font-size:13px;cursor:pointer;min-width:0}.support-tab[aria-selected="true"]{background:var(--btn-bg);color:var(--btn-text);border-color:transparent}.support-panel{display:flex;flex-direction:column;gap:12px;min-width:0}.support-panel[hidden],.support-tabs[hidden]{display:none!important}.support-donate-link{display:block;text-align:center;padding:13px;border-radius:10px;background:var(--btn-bg);color:var(--btn-text);text-decoration:none;font-weight:700;overflow-wrap:anywhere}.support-amounts{display:flex;flex-wrap:wrap;gap:8px}.support-amounts a{padding:8px 13px;border:1px solid var(--border);border-radius:999px;color:var(--text);text-decoration:none;font-size:13px}.support-thanks{padding:12px;border-radius:10px;background:var(--panel2);color:var(--muted);font-size:13px;line-height:1.5;min-width:0}.support-thanks b{display:block;color:var(--text);margin-bottom:10px}.support-thanks-list{display:flex;flex-direction:column;gap:8px;max-height:min(42vh,300px);overflow-y:auto;overscroll-behavior:contain;padding:2px 4px 2px 0}.support-thanks-name{display:block;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:var(--text);overflow-wrap:anywhere;word-break:break-word}.support-frame-wrap{padding:0;overflow:hidden;min-width:0;background:transparent}.support-frame-wrap[hidden]{display:none!important}.support-frame-wrap iframe{display:block;width:100%;border:0;border-radius:0;background:transparent;max-height:72vh}
-#supportModal{position:fixed;inset:0;z-index:9980;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.72);backdrop-filter:blur(5px)}#supportModal.show{display:flex}.support-dialog{width:min(100%,620px);max-height:92vh;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.4)}.support-dialog-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--border);gap:12px}.support-dialog-title{font-size:16px;font-weight:700;color:var(--text)}.support-dialog-close{border:0;background:transparent;color:var(--muted);font-size:26px;line-height:1;cursor:pointer;padding:2px 6px}.support-frame-wrap{padding:0;overflow:hidden;background:transparent}.support-frame-wrap iframe{display:block;width:100%;border:0;border-radius:0;background:transparent;max-height:72vh}
 @media(prefers-reduced-motion:reduce){#globalNoticeOverlay{backdrop-filter:none;-webkit-backdrop-filter:none}}
 </style>
 </head>
@@ -539,7 +518,6 @@ html[data-scheme="light"] .user-avatar{background:var(--panel2); color:var(--tex
     <a href="https://vk.ru/id179650895" target="_blank" class="header-btn" title="VK">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.785 16.241s.288-.032.436-.194c.136-.148.132-.427.132-.427s-.02-1.304.576-1.496c.588-.19 1.341 1.26 2.14 1.816.605.42 1.064.328 1.064.328l2.138-.03s1.12-.07.588-.96c-.043-.073-.307-.656-1.58-1.862-1.332-1.261-1.154-1.057.45-3.24.978-1.33 1.368-2.14 1.246-2.487-.116-.33-.832-.243-.832-.243l-2.406.015s-.178-.025-.31.056c-.13.08-.212.264-.212.264s-.383 1.03-.893 1.907c-1.077 1.85-1.508 1.948-1.684 1.833-.408-.268-.306-1.074-.306-1.647 0-1.79.267-2.536-.522-2.73-.262-.063-.454-.104-1.123-.11-.858-.01-1.583.003-1.993.207-.273.135-.484.437-.355.454.158.02.517.098.707.36.245.338.236 1.095.236 1.095s.14 2.105-.327 2.366c-.32.178-.76-.185-1.7-1.846-.485-.847-.85-1.784-.85-1.784s-.07-.175-.197-.268c-.154-.113-.37-.148-.37-.148l-2.287.015s-.343.01-.468.161c-.112.135-.009.413-.009.413s1.79 4.25 3.817 6.39c1.857 1.96 3.965 1.83 3.965 1.83h.954z"/></svg>
     </a>
-    <button class="header-btn" id="openSupportBtn" type="button" title="Поддержать проект" aria-label="Поддержать проект" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/></svg><span>Поддержать</span></button>
     <a href="https://instagram.com/drmuradkhibievich" target="_blank" class="header-btn" title="Instagram">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
     </a>
@@ -794,7 +772,6 @@ html[data-scheme="light"] .user-avatar{background:var(--panel2); color:var(--tex
     <button class="global-notice-close" id="globalNoticeClose" type="button">Понятно</button>
   </div>
 </div>
-<div id="supportModal" role="dialog" aria-modal="true" aria-labelledby="supportModalTitle"><div class="support-dialog"><div class="support-dialog-head"><div class="support-dialog-title" id="supportModalTitle">Поддержать проект</div><button class="support-dialog-close" id="closeSupportBtn" type="button" aria-label="Закрыть">×</button></div><div class="support-tabs" id="supportTabs" role="tablist" aria-label="Разделы поддержки" hidden></div><div class="support-frame-wrap" id="supportFrameWrap"></div><div class="support-extra-content" id="supportExtraContent"></div></div></div>
 
 <canvas id="shareCanvas" style="display:none;"></canvas>
 
@@ -3529,21 +3506,18 @@ async function handleStartParam(explicitStartParam = null) {
    ============================================================ */
 const GLOBAL_NOTICE_DISMISSED_KEY = 'x7f9_global_notice_dismissed_v1';
 const GLOBAL_CONFIG_URL = '../system/config.json';
-const THANKS_CONFIG_URL = '../system/thanks.json';
 let GLOBAL_CLIENT_CONFIG = {
   notification: { enabled:false,title:'Важное объявление',message:'',type:'info',colors:{info:'#4a9eff',important:'#e5b93f',critical:'#e05252',success:'#2ecc71'},version:1,actions:{primary:{enabled:false,label:'',url:''},secondary:{enabled:false,label:'',url:''}} },
-  maintenance: { enabled:false,title:'Технические работы',message:'Ведутся технические работы. Попробуйте зайти позже.' },
-  support:{enabled:false,title:'Поддержать проект',embed:'',height:560,donation:{enabled:false,text:'Поддержать проект',url:'',amounts:[5,10,20,50]},thanks:{enabled:false,title:'Спасибо за поддержку!',names:[]}}
-};
+  maintenance: { enabled:false,title:'Технические работы',message:'Ведутся технические работы. Попробуйте зайти позже.' },};
 let globalMaintenanceActive = false;
 let globalConfigPollTimer = null;
 
 function normalizeClientGlobalConfig(raw){
   const n = raw && typeof raw === 'object' ? raw : {};
   const notice = n.notification && typeof n.notification === 'object' ? n.notification : {};
-  const maintenance=n.maintenance&&typeof n.maintenance==='object'?n.maintenance:{};const support=n.support&&typeof n.support==='object'?n.support:{};const actions=notice.actions&&typeof notice.actions==='object'?notice.actions:{};const normAction=a=>({enabled:a?.enabled===true,label:typeof a?.label==='string'?a.label:'',url:typeof a?.url==='string'?a.url:''});
-  const colors=notice.colors&&typeof notice.colors==='object'?notice.colors:{};const validColor=v=>/^#[0-9a-f]{6}$/i.test(String(v||''))?String(v):'';const donation=support.donation&&typeof support.donation==='object'?support.donation:{};const thanks=support.thanks&&typeof support.thanks==='object'?support.thanks:{};
-  return {notification:{enabled:notice.enabled===true,title:typeof notice.title==='string'?notice.title:'Важное объявление',message:typeof notice.message==='string'?notice.message:'',type:['info','important','critical','success'].includes(notice.type)?notice.type:'info',colors:{info:validColor(colors.info)||'#4a9eff',important:validColor(colors.important)||'#e5b93f',critical:validColor(colors.critical)||'#e05252',success:validColor(colors.success)||'#2ecc71'},version:Number.isSafeInteger(Number(notice.version))&&Number(notice.version)>0?Number(notice.version):1,actions:{primary:normAction(actions.primary),secondary:normAction(actions.secondary)}},maintenance:{enabled:maintenance.enabled===true,title:typeof maintenance.title==='string'?maintenance.title:'Технические работы',message:typeof maintenance.message==='string'?maintenance.message:'Ведутся технические работы. Попробуйте зайти позже.'},support:{enabled:support.enabled===true,title:typeof support.title==='string'?support.title:'Поддержать проект',embed:typeof support.embed==='string'?support.embed:'',height:Math.min(1000,Math.max(240,Number(support.height)||560)),donation:{enabled:donation.enabled===true,text:typeof donation.text==='string'?donation.text:'Поддержать проект',url:typeof donation.url==='string'?donation.url:'',amounts:Array.isArray(donation.amounts)?donation.amounts.filter(x=>Number.isFinite(Number(x))&&Number(x)>0).slice(0,12):[5,10,20,50]},thanks:{enabled:thanks.enabled===true,title:typeof thanks.title==='string'?thanks.title:'Спасибо за поддержку!',names:Array.isArray(thanks.names)?thanks.names.filter(x=>typeof x==='string').slice(0,100):[]}}};
+  const maintenance=n.maintenance&&typeof n.maintenance==='object'?n.maintenance:{};const actions=notice.actions&&typeof notice.actions==='object'?notice.actions:{};const normAction=a=>({enabled:a?.enabled===true,label:typeof a?.label==='string'?a.label:'',url:typeof a?.url==='string'?a.url:''});
+  const colors=notice.colors&&typeof notice.colors==='object'?notice.colors:{};const validColor=v=>/^#[0-9a-f]{6}$/i.test(String(v||''))?String(v):'';
+  return {notification:{enabled:notice.enabled===true,title:typeof notice.title==='string'?notice.title:'Важное объявление',message:typeof notice.message==='string'?notice.message:'',type:['info','important','critical','success'].includes(notice.type)?notice.type:'info',colors:{info:validColor(colors.info)||'#4a9eff',important:validColor(colors.important)||'#e5b93f',critical:validColor(colors.critical)||'#e05252',success:validColor(colors.success)||'#2ecc71'},version:Number.isSafeInteger(Number(notice.version))&&Number(notice.version)>0?Number(notice.version):1,actions:{primary:normAction(actions.primary),secondary:normAction(actions.secondary)}},maintenance:{enabled:maintenance.enabled===true,title:typeof maintenance.title==='string'?maintenance.title:'Технические работы',message:typeof maintenance.message==='string'?maintenance.message:'Ведутся технические работы. Попробуйте зайти позже.'}};
 }
 
 async function fetchGlobalClientConfig(){
@@ -3553,7 +3527,6 @@ async function fetchGlobalClientConfig(){
     throw new Error('Не удалось загрузить глобальные настройки: HTTP ' + response.status);
   }
   const config=normalizeClientGlobalConfig(await response.json());
-  try { const tr=await fetch(THANKS_CONFIG_URL+'?t='+Date.now(),{cache:'no-store'}); if(tr.ok){const t=await tr.json();config.support.thanks={enabled:t.enabled===true,title:typeof t.title==='string'?t.title:'Спасибо за поддержку!',names:Array.isArray(t.names)?t.names.filter(v=>typeof v==='string').slice(0,100):[]};} else if(tr.status===404){config.support.thanks={enabled:false,title:'Спасибо за поддержку!',names:[]};} } catch(e){ console.warn('Не удалось загрузить список благодарности:',e); }
   return config;
 }
 
@@ -3604,130 +3577,11 @@ async function showGlobalNoticeIfNeeded(){
 
 document.getElementById('globalNoticeClose')?.addEventListener('click', dismissGlobalNotice);
 
-function safeSupportFrameSource(code){const m=String(code||'').match(/<iframe\b[^>]*\bsrc\s*=\s*["'](https:\/\/[^"']+)["'][^>]*>/i);if(!m)return '';try{const u=new URL(m[1]);return u.protocol==='https:'?u.href:''}catch(e){return ''}}
-function getAvailableSupportSections(s){
-  const sections=[];
-  if(s?.enabled!==true)return sections;
-  const widgetUrl=safeSupportFrameSource(s.embed);
-  if(widgetUrl)sections.push({id:'widget',label:'Виджет',title:s.title||'Поддержать проект'});
-  if(s.donation?.enabled===true&&typeof s.donation.url==='string'&&s.donation.url.trim())sections.push({id:'donation',label:'Разовая поддержка',title:s.donation.text||'Разовая поддержка'});
-  if(s.thanks?.enabled===true&&Array.isArray(s.thanks.names)&&s.thanks.names.length)sections.push({id:'thanks',label:'Благодарность',title:s.thanks.title||'Благодарность участникам'});
-  return sections;
-}
-function applySupportSettings(config){
-  const btn=document.getElementById('openSupportBtn');
-  if(!btn)return;
-  const s=config?.support||{};
-  btn.hidden=!(s.enabled===true && getAvailableSupportSections(s).length>0);
-}
-function openSupportModal(){
-  const s=GLOBAL_CLIENT_CONFIG.support||{};
-  if(s.enabled!==true)return;
-  const sections=getAvailableSupportSections(s);
-  if(!sections.length)return;
-  const modal=document.getElementById('supportModal');
-  const titleEl=document.getElementById('supportModalTitle');
-  const tabs=document.getElementById('supportTabs');
-  const wrap=document.getElementById('supportFrameWrap');
-  const extra=document.getElementById('supportExtraContent');
-  wrap.replaceChildren();extra.replaceChildren();tabs.replaceChildren();
-  wrap.hidden=true;tabs.hidden=sections.length<2;
-  titleEl.textContent=sections.length===1?sections[0].title:(s.title||'Поддержать проект');
-  const panels=new Map();
-  const setActive=(id)=>{
-    sections.forEach(section=>{
-      const panel=panels.get(section.id);
-      if(panel)panel.hidden=section.id!==id;
-    });
-    [...tabs.querySelectorAll('.support-tab')].forEach(button=>{
-      const active=button.dataset.section===id;
-      button.setAttribute('aria-selected',active?'true':'false');
-      button.tabIndex=active?0:-1;
-    });
-    const active=sections.find(section=>section.id===id);
-    if(active&&sections.length>1)titleEl.textContent=s.title||'Поддержать проект';
-  };
-  sections.forEach((section,index)=>{
-    if(sections.length>1){
-      const tab=document.createElement('button');
-      tab.type='button';tab.className='support-tab';tab.role='tab';
-      tab.dataset.section=section.id;tab.textContent=section.label;
-      tab.addEventListener('click',()=>setActive(section.id));
-      tabs.appendChild(tab);
-    }
-    if(section.id==='widget'){
-      const src=safeSupportFrameSource(s.embed);
-      const frame=document.createElement('iframe');
-      frame.src=src;frame.title=s.title||'Виджет поддержки';frame.loading='lazy';
-      frame.referrerPolicy='strict-origin-when-cross-origin';
-      frame.sandbox='allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin';
-      frame.style.height=Math.min(1000,Math.max(240,Number(s.height)||560))+'px';
-      wrap.appendChild(frame);wrap.hidden=false;
-      panels.set('widget',wrap);
-    }else{
-      const panel=document.createElement('section');
-      panel.className='support-panel';panel.dataset.section=section.id;
-      if(section.id==='donation'){
-        const amounts=document.createElement('div');amounts.className='support-amounts';
-        (Array.isArray(s.donation.amounts)?s.donation.amounts:[]).forEach(amount=>{
-          const link=document.createElement('a');link.href=s.donation.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=String(amount);amounts.appendChild(link);
-        });
-        const main=document.createElement('a');main.className='support-donate-link';
-        main.href=s.donation.url;main.target='_blank';main.rel='noopener noreferrer';
-        main.textContent=s.donation.text||'Поддержать проект';
-        panel.append(main);if(amounts.childElementCount)panel.appendChild(amounts);
-      }else if(section.id==='thanks'){
-        const thanks=document.createElement('div');thanks.className='support-thanks';
-        const heading=document.createElement('b');heading.textContent=s.thanks.title||'Благодарность участникам';
-        const list=document.createElement('div');list.className='support-thanks-list';list.setAttribute('aria-label','Список участников');
-        s.thanks.names.slice(0,100).forEach(name=>{
-          if(typeof name!=='string'||!name.trim())return;
-          const item=document.createElement('div');item.className='support-thanks-name';item.textContent=name;list.appendChild(item);
-        });
-        thanks.append(heading,list);panel.appendChild(thanks);
-      }
-      extra.appendChild(panel);panels.set(section.id,panel);
-    }
-  });
-  if(sections.length>1){
-    const first=sections[0].id;
-    // Keep the widget in the same tab system as the other sections.
-    sections.forEach(section=>{const panel=panels.get(section.id);if(panel)panel.hidden=true;});
-    setActive(first);
-    // The iframe wrapper is a panel too; toggle it through the same active state.
-    const originalSetActive=setActive;
-    const activate=(id)=>{originalSetActive(id);wrap.hidden=id!=='widget';};
-    tabs.querySelectorAll('.support-tab').forEach(button=>button.addEventListener('click',()=>activate(button.dataset.section)));
-    activate(first);
-  }else{
-    const only=sections[0];
-    if(only.id==='widget')wrap.hidden=false;
-    else {const panel=panels.get(only.id);if(panel)panel.hidden=false;}
-  }
-  modal.classList.add('show');
-}
-function closeSupportModal(){document.getElementById('supportModal').classList.remove('show');const wrap=document.getElementById('supportFrameWrap');wrap.replaceChildren();wrap.hidden=true;wrap.style.display='';document.getElementById('supportExtraContent').replaceChildren();const tabs=document.getElementById('supportTabs');tabs.replaceChildren();tabs.hidden=true;}
-const supportFloatBtn=document.getElementById('openSupportBtn');
-if(supportFloatBtn){
-  let supportDrag=null,supportSuppressClick=false;
-  const supportStoreKey='supportButtonPositionV1';
-  const loadSupportPosition=()=>{try{const v=JSON.parse(localStorage.getItem(supportStoreKey)||'null');if(v&&Number.isFinite(v.left)&&Number.isFinite(v.top)){const x=Math.max(0,Math.min(innerWidth-supportFloatBtn.offsetWidth,v.left));const y=Math.max(0,Math.min(innerHeight-supportFloatBtn.offsetHeight,v.top));supportFloatBtn.style.left=x+'px';supportFloatBtn.style.top=y+'px';supportFloatBtn.style.right='auto';supportFloatBtn.style.bottom='auto';}if(v?.collapsed)supportFloatBtn.classList.add('is-collapsed');}catch(e){}}
-  const saveSupportPosition=()=>{try{const r=supportFloatBtn.getBoundingClientRect();localStorage.setItem(supportStoreKey,JSON.stringify({left:r.left,top:r.top,collapsed:supportFloatBtn.classList.contains('is-collapsed')}));}catch(e){}};
-  const setSupportCollapsed=(collapsed)=>{supportFloatBtn.classList.toggle('is-collapsed',collapsed);supportFloatBtn.setAttribute('aria-expanded',String(!collapsed));supportFloatBtn.setAttribute('aria-label',collapsed?'Развернуть кнопку поддержки':'Поддержать проект');if(collapsed){supportFloatBtn.style.left='auto';supportFloatBtn.style.right='0px';}saveSupportPosition();};
-  loadSupportPosition();
-  supportFloatBtn.addEventListener('pointerdown',e=>{if(e.button!==undefined&&e.button!==0)return;const r=supportFloatBtn.getBoundingClientRect();supportDrag={id:e.pointerId,startX:e.clientX,startY:e.clientY,left:r.left,top:r.top,moved:false,wasCollapsed:supportFloatBtn.classList.contains('is-collapsed')};supportFloatBtn.setPointerCapture?.(e.pointerId);});
-  supportFloatBtn.addEventListener('pointermove',e=>{if(!supportDrag||supportDrag.id!==e.pointerId)return;const dx=e.clientX-supportDrag.startX,dy=e.clientY-supportDrag.startY;if(Math.abs(dx)>7||Math.abs(dy)>7)supportDrag.moved=true;if(!supportDrag.moved)return;const w=supportFloatBtn.offsetWidth,h=supportFloatBtn.offsetHeight;const left=Math.max(0,Math.min(innerWidth-w,supportDrag.left+dx));const top=Math.max(0,Math.min(innerHeight-h,supportDrag.top+dy));supportFloatBtn.style.left=left+'px';supportFloatBtn.style.top=top+'px';supportFloatBtn.style.right='auto';supportFloatBtn.style.bottom='auto';});
-  supportFloatBtn.addEventListener('pointerup',e=>{if(!supportDrag||supportDrag.id!==e.pointerId)return;const d=supportDrag;supportDrag=null;if(d.moved){supportSuppressClick=true;const dx=e.clientX-d.startX;if(!d.wasCollapsed&&dx< -45){setSupportCollapsed(true);}else if(d.wasCollapsed&&dx>45){setSupportCollapsed(false);}else{const r=supportFloatBtn.getBoundingClientRect();if(d.wasCollapsed){supportFloatBtn.style.right='0px';supportFloatBtn.style.left='auto';}else{const snapLeft=Math.max(0,Math.min(innerWidth-r.width,r.left));supportFloatBtn.style.left=snapLeft+'px';supportFloatBtn.style.right='auto';}saveSupportPosition();}setTimeout(()=>{supportSuppressClick=false;},80);}else if(d.wasCollapsed){supportSuppressClick=true;setSupportCollapsed(false);setTimeout(()=>{supportSuppressClick=false;},80);}});
-  supportFloatBtn.addEventListener('pointercancel',()=>{supportDrag=null;});
-  supportFloatBtn.addEventListener('click',e=>{if(supportSuppressClick){e.preventDefault();e.stopImmediatePropagation();return;}if(supportFloatBtn.classList.contains('is-collapsed')){e.preventDefault();setSupportCollapsed(false);return;}openSupportModal();});
-  window.addEventListener('resize',()=>{if(supportFloatBtn.hidden)return;const r=supportFloatBtn.getBoundingClientRect();supportFloatBtn.style.left=Math.max(0,Math.min(innerWidth-r.width,r.left))+'px';supportFloatBtn.style.top=Math.max(0,Math.min(innerHeight-r.height,r.top))+'px';supportFloatBtn.style.right='auto';supportFloatBtn.style.bottom='auto';saveSupportPosition();});
-}
-document.getElementById('closeSupportBtn')?.addEventListener('click',closeSupportModal);document.getElementById('supportModal')?.addEventListener('click',e=>{if(e.target.id==='supportModal')closeSupportModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSupportModal()});
 async function refreshGlobalClientConfig(){
   try {
     const next = await fetchGlobalClientConfig();
     const wasMaintenance = globalMaintenanceActive;
-    GLOBAL_CLIENT_CONFIG = next;applySupportSettings(next);
+    GLOBAL_CLIENT_CONFIG = next;
     if (next.maintenance.enabled){
       setGlobalMaintenance(next);
     } else if (wasMaintenance){
@@ -3753,7 +3607,6 @@ function startGlobalConfigPolling(){
   } catch(e) {
     console.warn('Не удалось загрузить глобальные настройки:', e);
   }
-  applySupportSettings(GLOBAL_CLIENT_CONFIG);
   if (GLOBAL_CLIENT_CONFIG.maintenance.enabled){
     setGlobalMaintenance(GLOBAL_CLIENT_CONFIG);
     startGlobalConfigPolling();
