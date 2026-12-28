@@ -1,9 +1,9 @@
 {
   "notification": {
-    "enabled": false,
+    "enabled": true,
     "title": "Важное объявление",
     "message": "",
-    "version": 1
+    "version": 2
   },
   "maintenance": {
     "enabled": true,
