@@ -1,13 +1,32 @@
 {
   "notification": {
-    "enabled": true,
+    "enabled": false,
     "title": "Важное объявление",
-    "message": "Проверка",
-    "version": 3
+    "message": "",
+    "type": "info",
+    "version": 1,
+    "actions": {
+      "primary": {
+        "enabled": false,
+        "label": "",
+        "url": ""
+      },
+      "secondary": {
+        "enabled": false,
+        "label": "",
+        "url": ""
+      }
+    }
   },
   "maintenance": {
     "enabled": false,
     "title": "Технические работы",
     "message": "Ведутся технические работы. Попробуйте зайти позже."
+  },
+  "support": {
+    "enabled": false,
+    "title": "Поддержать проект",
+    "embed": "",
+    "height": 560
   }
 }
