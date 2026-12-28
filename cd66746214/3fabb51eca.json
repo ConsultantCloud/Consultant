@@ -199,18 +199,5 @@
     "questionCount": 438,
     "bytes": 411275,
     "updatedAt": 1798376218519
-  },
-  {
-    "id": "05CmQSpTvNjvy",
-    "title": "Аттестация: 26.11.2026 (копия)",
-    "file": "cd66746214/5eb52e161839.json",
-    "parts": null,
-    "blobs": [],
-    "fileSizes": {
-      "cd66746214/5eb52e161839.json": 96443
-    },
-    "questionCount": 150,
-    "bytes": 96443,
-    "updatedAt": 1798461985266
   }
 ]
