@@ -2,8 +2,8 @@
   "notification": {
     "enabled": true,
     "title": "Важное объявление",
-    "message": "",
-    "version": 2
+    "message": "Проверка",
+    "version": 3
   },
   "maintenance": {
     "enabled": false,
