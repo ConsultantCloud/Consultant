@@ -2,20 +2,20 @@
   "notification": {
     "enabled": true,
     "title": "Важное объявление",
-    "message": "Приложение будет не доступно: с 18:00 до 19:30",
-    "type": "critical",
+    "message": "Тест по физиотерапии в стоматологии добавлен.",
+    "type": "success",
     "colors": {
       "info": "#4a9eff",
       "important": "#e5b93f",
       "critical": "#e05252",
       "success": "#2ecc71"
     },
-    "version": 4,
+    "version": 5,
     "actions": {
       "primary": {
-        "enabled": true,
-        "label": "Тест",
-        "url": "https://vk.com/"
+        "enabled": false,
+        "label": "",
+        "url": ""
       },
       "secondary": {
         "enabled": false,
@@ -30,7 +30,7 @@
     "message": "Ведутся технические работы. Попробуйте зайти позже."
   },
   "support": {
-    "enabled": false,
+    "enabled": true,
     "title": "Поддержать проект",
     "embed": "",
     "height": 560,
