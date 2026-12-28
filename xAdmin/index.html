@@ -183,6 +183,7 @@
   .global-setting-copy b{font-size:14px}.global-setting-copy small{font-size:11px;color:var(--muted);line-height:1.35;font-weight:400}
   .global-field-label{display:block;margin:10px 0 6px;font-size:12px;color:var(--muted)}
   #globalSettingsCard textarea{min-height:84px;resize:vertical}
+  .global-preview{border:1px solid var(--border);border-radius:10px;padding:14px;margin-top:12px;background:var(--panel2);font-size:13px}.global-preview p{color:var(--muted);margin:8px 0}.global-preview button{margin:4px 6px 0 0;padding:7px 10px;border:1px solid var(--border);border-radius:7px;background:var(--panel);color:var(--text)}
   @media(prefers-reduced-motion:reduce){.global-switch,.global-switch-thumb{transition:none}}
 </style>
 </head>
@@ -258,6 +259,15 @@
       <input class="setting-input" id="globalNoticeTitle" type="text" maxlength="120" placeholder="Важное объявление">
       <label class="global-field-label" for="globalNoticeMessage">Текст уведомления</label>
       <textarea class="setting-input" id="globalNoticeMessage" rows="4" maxlength="2000" placeholder="Введите сообщение для пользователей"></textarea>
+      <label class="global-field-label" for="globalNoticeType">Тип уведомления</label>
+      <select class="setting-input" id="globalNoticeType"><option value="info">Информационное — синий</option><option value="important">Важное — жёлтый</option><option value="critical">Критическое — красный</option><option value="success">Успешное обновление — зелёный</option></select>
+      <label class="global-setting-row"><input type="checkbox" id="globalNoticePrimaryEnabled"><span class="global-switch" aria-hidden="true"><span class="global-switch-thumb"></span></span><b>Включить основную кнопку</b></label>
+      <input class="setting-input" id="globalNoticePrimaryLabel" type="text" maxlength="60" placeholder="Название основной кнопки">
+      <input class="setting-input" id="globalNoticePrimaryUrl" type="url" maxlength="500" placeholder="https://example.com">
+      <label class="global-setting-row"><input type="checkbox" id="globalNoticeSecondaryEnabled"><span class="global-switch" aria-hidden="true"><span class="global-switch-thumb"></span></span><b>Включить дополнительную кнопку</b></label>
+      <input class="setting-input" id="globalNoticeSecondaryLabel" type="text" maxlength="60" placeholder="Название дополнительной кнопки">
+      <input class="setting-input" id="globalNoticeSecondaryUrl" type="url" maxlength="500" placeholder="https://example.com">
+      <div class="global-preview" id="globalNoticePreview"><b id="globalNoticePreviewTitle">Предпросмотр уведомления</b><p id="globalNoticePreviewMessage">Текст уведомления появится здесь.</p><div id="globalNoticePreviewActions"></div></div>
     </div>
 
     <div class="global-setting-block">
@@ -270,6 +280,17 @@
       <input class="setting-input" id="globalMaintenanceTitle" type="text" maxlength="120" placeholder="Технические работы">
       <label class="global-field-label" for="globalMaintenanceMessage">Сообщение для пользователей</label>
       <textarea class="setting-input" id="globalMaintenanceMessage" rows="3" maxlength="2000" placeholder="Ведутся технические работы. Попробуйте зайти позже."></textarea>
+    </div>
+    <div class="global-setting-block">
+      <label class="global-setting-row">
+        <input type="checkbox" id="globalSupportEnabled"><span class="global-switch" aria-hidden="true"><span class="global-switch-thumb"><svg viewBox="0 0 16 16" fill="none"><path d="m3.5 8.2 2.9 2.8 6.1-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+        <span class="global-setting-copy"><b>Показывать значок поддержки</b><small>Значок сердца рядом с VK открывает модальное окно.</small></span>
+      </label>
+      <label class="global-field-label" for="globalSupportTitle">Заголовок модального окна</label><input class="setting-input" id="globalSupportTitle" maxlength="120" placeholder="Поддержать проект">
+      <label class="global-field-label" for="globalSupportHeight">Высота виджета (px)</label><input class="setting-input" id="globalSupportHeight" type="number" min="240" max="1000" step="10" placeholder="560">
+      <label class="global-field-label" for="globalSupportEmbed">Код вставки внешнего виджета (iframe)</label><textarea class="setting-input" id="globalSupportEmbed" rows="5" maxlength="5000" placeholder='<iframe src="https://..." width="100%" height="560"></iframe>'></textarea>
+      <div class="hint">Для безопасности поддерживается iframe-вставка с HTTPS-адресом. Произвольный JavaScript не выполняется в основном приложении. Некоторые сервисы запрещают встраивание на чужих сайтах.</div>
+      <div class="global-preview"><b>Предпросмотр виджета</b><div id="globalSupportPreview" style="margin-top:10px;color:var(--muted);font-size:13px">Укажите iframe-код с HTTPS-ссылкой.</div></div>
     </div>
     <button class="btn btn-accent" id="saveGlobalSettingsBtn" style="width:100%;">Сохранить глобальные настройки</button>
     <div class="status-msg" id="globalSettingsMsg"></div>
@@ -2971,78 +2992,33 @@ async function reloadAll(){
 
 const GLOBAL_CONFIG_PATH = 'system/config.json';
 let GLOBAL_CONFIG = {
-  notification: { enabled: false, title: 'Важное объявление', message: '', version: 1 },
-  maintenance: { enabled: false, title: 'Технические работы', message: 'Ведутся технические работы. Попробуйте зайти позже.' }
+  notification: { enabled:false, title:'Важное объявление', message:'', type:'info', version:1, actions:{primary:{enabled:false,label:'',url:''},secondary:{enabled:false,label:'',url:''}} },
+  maintenance: { enabled:false, title:'Технические работы', message:'Ведутся технические работы. Попробуйте зайти позже.' },
+  support: { enabled:false, title:'Поддержать проект', embed:'', height:560 }
 };
-
 function normalizeGlobalConfig(raw){
-  const n = raw && typeof raw === 'object' ? raw : {};
-  const notice = n.notification && typeof n.notification === 'object' ? n.notification : {};
-  const maintenance = n.maintenance && typeof n.maintenance === 'object' ? n.maintenance : {};
-  return {
-    notification: {
-      enabled: notice.enabled === true,
-      title: typeof notice.title === 'string' ? notice.title : 'Важное объявление',
-      message: typeof notice.message === 'string' ? notice.message : '',
-      version: Number.isSafeInteger(Number(notice.version)) && Number(notice.version) > 0 ? Number(notice.version) : 1
-    },
-    maintenance: {
-      enabled: maintenance.enabled === true,
-      title: typeof maintenance.title === 'string' ? maintenance.title : 'Технические работы',
-      message: typeof maintenance.message === 'string' ? maintenance.message : 'Ведутся технические работы. Попробуйте зайти позже.'
-    }
-  };
+  const n=raw&&typeof raw==='object'?raw:{}; const notice=n.notification&&typeof n.notification==='object'?n.notification:{}; const maintenance=n.maintenance&&typeof n.maintenance==='object'?n.maintenance:{}; const support=n.support&&typeof n.support==='object'?n.support:{}; const actions=notice.actions&&typeof notice.actions==='object'?notice.actions:{};
+  const normAction=(a)=>({enabled:a?.enabled===true,label:typeof a?.label==='string'?a.label:'',url:typeof a?.url==='string'?a.url:''});
+  return {notification:{enabled:notice.enabled===true,title:typeof notice.title==='string'?notice.title:'Важное объявление',message:typeof notice.message==='string'?notice.message:'',type:['info','important','critical','success'].includes(notice.type)?notice.type:'info',version:Number.isSafeInteger(Number(notice.version))&&Number(notice.version)>0?Number(notice.version):1,actions:{primary:normAction(actions.primary),secondary:normAction(actions.secondary)}},maintenance:{enabled:maintenance.enabled===true,title:typeof maintenance.title==='string'?maintenance.title:'Технические работы',message:typeof maintenance.message==='string'?maintenance.message:'Ведутся технические работы. Попробуйте зайти позже.'},support:{enabled:support.enabled===true,title:typeof support.title==='string'?support.title:'Поддержать проект',embed:typeof support.embed==='string'?support.embed:'',height:Math.min(1000,Math.max(240,Number(support.height)||560))}};
 }
-
-async function loadGlobalConfig(){
-  const file = await ghGetFile(cfg.siteRepo, GLOBAL_CONFIG_PATH);
-  if (file.content){
-    let parsed;
-    try { parsed = JSON.parse(file.content); }
-    catch(e){ throw new Error('Файл system/config.json содержит некорректный JSON: ' + e.message); }
-    GLOBAL_CONFIG = normalizeGlobalConfig(parsed);
-  } else {
-    GLOBAL_CONFIG = normalizeGlobalConfig(null);
-  }
-  $('globalNoticeEnabled').checked = GLOBAL_CONFIG.notification.enabled;
-  $('globalNoticeTitle').value = GLOBAL_CONFIG.notification.title;
-  $('globalNoticeMessage').value = GLOBAL_CONFIG.notification.message;
-  $('globalMaintenanceEnabled').checked = GLOBAL_CONFIG.maintenance.enabled;
-  $('globalMaintenanceTitle').value = GLOBAL_CONFIG.maintenance.title;
-  $('globalMaintenanceMessage').value = GLOBAL_CONFIG.maintenance.message;
-}
-
+function extractSafeIframeSrc(code){const m=String(code||'').match(/<iframe\b[^>]*\bsrc\s*=\s*["'](https:\/\/[^"']+)["'][^>]*>/i); if(!m)return ''; try{const u=new URL(m[1]);return u.protocol==='https:'?u.href:''}catch(e){return ''}}
+function previewNotice(){const type=$('globalNoticeType').value;const colors={info:'#4a9eff',important:'#e5b93f',critical:'#e05252',success:'#2ecc71'};$('globalNoticePreview').style.borderColor=colors[type];$('globalNoticePreview').style.boxShadow='inset 3px 0 '+colors[type];$('globalNoticePreviewTitle').textContent=$('globalNoticeTitle').value||'Предпросмотр уведомления';$('globalNoticePreviewMessage').textContent=$('globalNoticeMessage').value||'Текст уведомления появится здесь.';const box=$('globalNoticePreviewActions');box.innerHTML='';[['globalNoticePrimaryLabel','globalNoticePrimaryUrl'],['globalNoticeSecondaryLabel','globalNoticeSecondaryUrl']].forEach(ids=>{const label=$(ids[0]).value.trim(),url=$(ids[1]).value.trim();if(label&&url){const b=document.createElement('button');b.textContent=label;box.appendChild(b)}})}
+function previewSupport(){const src=extractSafeIframeSrc($('globalSupportEmbed').value);const box=$('globalSupportPreview');box.innerHTML='';if(!src){box.textContent='Укажите iframe-код с корректной HTTPS-ссылкой.';return}const frame=document.createElement('iframe');frame.src=src;frame.title='Предпросмотр внешнего виджета';frame.loading='lazy';frame.sandbox='allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin';frame.referrerPolicy='strict-origin-when-cross-origin';frame.style.cssText='width:100%;height:220px;border:0;border-radius:8px;background:#fff';box.appendChild(frame)}
+async function loadGlobalConfig(){const file=await ghGetFile(cfg.siteRepo,GLOBAL_CONFIG_PATH);if(file.content){let parsed;try{parsed=JSON.parse(file.content)}catch(e){throw new Error('Файл system/config.json содержит некорректный JSON: '+e.message)}GLOBAL_CONFIG=normalizeGlobalConfig(parsed)}else GLOBAL_CONFIG=normalizeGlobalConfig(null);
+ const n=GLOBAL_CONFIG.notification,a=n.actions,s=GLOBAL_CONFIG.support;
+ $('globalNoticeEnabled').checked=n.enabled;$('globalNoticeTitle').value=n.title;$('globalNoticeMessage').value=n.message;$('globalNoticeType').value=n.type;
+ $('globalNoticePrimaryEnabled').checked=a.primary.enabled;$('globalNoticePrimaryLabel').value=a.primary.label;$('globalNoticePrimaryUrl').value=a.primary.url;$('globalNoticeSecondaryEnabled').checked=a.secondary.enabled;$('globalNoticeSecondaryLabel').value=a.secondary.label;$('globalNoticeSecondaryUrl').value=a.secondary.url;
+ $('globalMaintenanceEnabled').checked=GLOBAL_CONFIG.maintenance.enabled;$('globalMaintenanceTitle').value=GLOBAL_CONFIG.maintenance.title;$('globalMaintenanceMessage').value=GLOBAL_CONFIG.maintenance.message;
+ $('globalSupportEnabled').checked=s.enabled;$('globalSupportTitle').value=s.title;$('globalSupportEmbed').value=s.embed;$('globalSupportHeight').value=s.height;previewNotice();previewSupport();}
 async function saveGlobalConfig(){
-  const notice = {
-    enabled: $('globalNoticeEnabled').checked,
-    title: $('globalNoticeTitle').value.trim() || 'Важное объявление',
-    message: $('globalNoticeMessage').value.trim(),
-    version: GLOBAL_CONFIG.notification.version
-  };
-  const maintenance = {
-    enabled: $('globalMaintenanceEnabled').checked,
-    title: $('globalMaintenanceTitle').value.trim() || 'Технические работы',
-    message: $('globalMaintenanceMessage').value.trim() || 'Ведутся технические работы. Попробуйте зайти позже.'
-  };
-  const oldNotice = GLOBAL_CONFIG.notification;
-  const noticeChanged = notice.title !== oldNotice.title || notice.message !== oldNotice.message || notice.enabled !== oldNotice.enabled;
-  if (noticeChanged) notice.version = Math.max(1, Number(oldNotice.version) || 1) + 1;
-  const next = { notification: notice, maintenance };
-  const btn = $('saveGlobalSettingsBtn');
-  btn.disabled = true;
-  showLoading('Сохранение глобальных настроек...');
-  try {
-    const existing = await ghGetFile(cfg.siteRepo, GLOBAL_CONFIG_PATH);
-    await ghPutFile(cfg.siteRepo, GLOBAL_CONFIG_PATH, JSON.stringify(next, null, 2), existing.sha, 'xAdmin: update global client settings');
-    GLOBAL_CONFIG = normalizeGlobalConfig(next);
-    showMsg($('globalSettingsMsg'), 'Глобальные настройки сохранены. Клиент получит их при следующей проверке.', true);
-  } catch(e){
-    showMsg($('globalSettingsMsg'), e.message, false);
-  } finally {
-    btn.disabled = false;
-    hideLoading();
-  }
-}
+ const action=(prefix)=>{const enabled=$(prefix+'Enabled').checked,label=$(`${prefix}Label`).value.trim(),url=$(`${prefix}Url`).value.trim();if(!enabled)return {enabled:false,label,url};if(!label||!url)throw new Error('Для включённой кнопки уведомления укажите и название, и ссылку.');let parsed;try{parsed=new URL(url)}catch(e){throw new Error('Некорректная ссылка кнопки уведомления.')}if(!['https:','http:'].includes(parsed.protocol))throw new Error('Ссылка кнопки должна начинаться с http:// или https://.');return {enabled:true,label,url:parsed.href}};
+ let primary,secondary;try{primary=action('globalNoticePrimary');secondary=action('globalNoticeSecondary')}catch(e){showMsg($('globalSettingsMsg'),e.message,false);return}
+ const notice={enabled:$('globalNoticeEnabled').checked,title:$('globalNoticeTitle').value.trim()||'Важное объявление',message:$('globalNoticeMessage').value.trim(),type:$('globalNoticeType').value,version:GLOBAL_CONFIG.notification.version,actions:{primary,secondary}};
+ const maintenance={enabled:$('globalMaintenanceEnabled').checked,title:$('globalMaintenanceTitle').value.trim()||'Технические работы',message:$('globalMaintenanceMessage').value.trim()||'Ведутся технические работы. Попробуйте зайти позже.'};
+ const embed=$('globalSupportEmbed').value.trim();if(embed&&!extractSafeIframeSrc(embed)){showMsg($('globalSettingsMsg'),'Код виджета должен содержать iframe с HTTPS-адресом. Произвольный HTML/JavaScript не поддерживается.',false);return}
+ const support={enabled:$('globalSupportEnabled').checked,title:$('globalSupportTitle').value.trim()||'Поддержать проект',embed,height:Math.min(1000,Math.max(240,Number($('globalSupportHeight').value)||560))};
+ const old=GLOBAL_CONFIG.notification;const changed=JSON.stringify({...old,version:0})!==JSON.stringify({...notice,version:0});if(changed)notice.version=Math.max(1,Number(old.version)||1)+1;
+ const next={notification:notice,maintenance,support};const btn=$('saveGlobalSettingsBtn');btn.disabled=true;showLoading('Сохранение глобальных настроек...');try{const existing=await ghGetFile(cfg.siteRepo,GLOBAL_CONFIG_PATH);await ghPutFile(cfg.siteRepo,GLOBAL_CONFIG_PATH,JSON.stringify(next,null,2),existing.sha,'xAdmin: update global client settings');GLOBAL_CONFIG=normalizeGlobalConfig(next);showMsg($('globalSettingsMsg'),'Глобальные настройки сохранены. Клиент получит их при следующей проверке.',true)}catch(e){showMsg($('globalSettingsMsg'),e.message,false)}finally{btn.disabled=false;hideLoading()}}
 
 async function saveSiteTitle(){
   const t = $('siteTitleInput').value.trim();
@@ -3139,6 +3115,8 @@ $('logoutBtn').addEventListener('click', logout);
 $('headerLogoutBtn').addEventListener('click', logout);
 $('saveTitleBtn').addEventListener('click', saveSiteTitle);
 $('saveGlobalSettingsBtn').addEventListener('click', saveGlobalConfig);
+['globalNoticeTitle','globalNoticeMessage','globalNoticeType','globalNoticePrimaryEnabled','globalNoticePrimaryLabel','globalNoticePrimaryUrl','globalNoticeSecondaryEnabled','globalNoticeSecondaryLabel','globalNoticeSecondaryUrl'].forEach(id=>$(id)?.addEventListener('input',previewNotice));
+$('globalSupportEmbed')?.addEventListener('input',previewSupport);
 $('addUniversityBtn').addEventListener('click', addUniversity);
 $('addFacultyBtn').addEventListener('click', addFaculty);
 $('addCourseBtn').addEventListener('click', addCourse);
