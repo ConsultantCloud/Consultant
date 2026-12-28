@@ -234,15 +234,6 @@ body.drawer-open{overflow:hidden}
 .notice-type-option input:checked+.global-switch .global-switch-thumb{transform:translateX(19px);background:#fff}
 .notice-type-option input:focus-visible+.global-switch{outline:2px solid var(--accent);outline-offset:3px}
 .support-extra-block{display:block;box-sizing:border-box;width:100%;max-width:100%;min-width:0;padding:14px!important;margin:14px 0 16px;border:1px solid var(--border);border-radius:12px;background:var(--panel2);overflow:hidden}
-/* Общий переключатель блокирует все настройки поддержки, кроме самого переключателя. */
-#globalSupportBlock.support-locked .global-field-label,
-#globalSupportBlock.support-locked > .setting-input,
-#globalSupportBlock.support-locked > .hint,
-#globalSupportBlock.support-locked .support-extra-block,
-#globalSupportBlock.support-locked .global-preview{opacity:.42;filter:grayscale(.35)}
-#globalSupportBlock.support-locked .support-extra-block{pointer-events:none}
-#globalSupportBlock .setting-input:disabled{cursor:not-allowed}
-
 .support-extra-block>*{min-width:0;max-width:100%;box-sizing:border-box}
 .support-extra-block .global-setting-row{width:100%;margin-bottom:14px}
 .support-extra-block .global-field-label{margin:12px 0 6px}
@@ -3218,20 +3209,6 @@ function extractSafeIframeSrc(code){const m=String(code||'').match(/<iframe\b[^>
 document.querySelectorAll('input[name="noticeTypeChoice"]').forEach(r=>r.addEventListener('change',()=>{if(r.checked){$('globalNoticeType').value=r.value;previewNotice()}}));
 function previewNotice(){const type=$('globalNoticeType').value;const colors={info:'#4a9eff',important:'#e5b93f',critical:'#e05252',success:'#2ecc71'};$('globalNoticePreview').style.borderColor=colors[type];$('globalNoticePreview').style.boxShadow='inset 3px 0 '+colors[type];$('globalNoticePreviewTitle').textContent=$('globalNoticeTitle').value||'Предпросмотр уведомления';$('globalNoticePreviewMessage').textContent=$('globalNoticeMessage').value||'Текст уведомления появится здесь.';const box=$('globalNoticePreviewActions');box.innerHTML='';[['globalNoticePrimaryLabel','globalNoticePrimaryUrl'],['globalNoticeSecondaryLabel','globalNoticeSecondaryUrl']].forEach(ids=>{const label=$(ids[0]).value.trim(),url=$(ids[1]).value.trim();if(label&&url){const b=document.createElement('button');b.textContent=label;box.appendChild(b)}})}
 function previewSupport(){const src=extractSafeIframeSrc($('globalSupportEmbed').value);const box=$('globalSupportPreview');box.innerHTML='';if(!src){box.textContent='Укажите iframe-код с корректной HTTPS-ссылкой.';return}const frame=document.createElement('iframe');frame.src=src;frame.title='Предпросмотр внешнего виджета';frame.loading='lazy';frame.sandbox='allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin';frame.referrerPolicy='strict-origin-when-cross-origin';frame.style.cssText='width:100%;height:220px;border:0;border-radius:8px;background:#fff';box.appendChild(frame)}
-function syncSupportBlockLock(){
- const block=$('globalSupportBlock');
- const master=$('globalSupportEnabled');
- if(!block||!master)return;
- const locked=!master.checked;
- block.classList.toggle('support-locked',locked);
- block.setAttribute('aria-disabled',String(locked));
- block.querySelectorAll('input,textarea,select,button').forEach(control=>{
-   if(control===master)return;
-   control.disabled=locked;
- });
-}
-$('globalSupportEnabled')?.addEventListener('change',syncSupportBlockLock);
-
 async function loadGlobalConfig(){const file=await ghGetFile(cfg.siteRepo,GLOBAL_CONFIG_PATH);if(file.content){let parsed;try{parsed=JSON.parse(file.content)}catch(e){throw new Error('Файл system/config.json содержит некорректный JSON: '+e.message)}GLOBAL_CONFIG=normalizeGlobalConfig(parsed)}else GLOBAL_CONFIG=normalizeGlobalConfig(null);
  const thanksFile=await ghGetFile(cfg.siteRepo,THANKS_CONFIG_PATH);if(thanksFile.content){try{const t=JSON.parse(thanksFile.content);THANKS_CONFIG={enabled:t.enabled===true,title:typeof t.title==='string'?t.title:'Спасибо за поддержку!',names:Array.isArray(t.names)?t.names.filter(v=>typeof v==='string').slice(0,100):[]}}catch(e){throw new Error('Файл system/thanks.json содержит некорректный JSON: '+e.message)}}else THANKS_CONFIG={enabled:false,title:'Спасибо за поддержку!',names:[]};
  const n=GLOBAL_CONFIG.notification,a=n.actions,s=GLOBAL_CONFIG.support;
@@ -3240,8 +3217,15 @@ async function loadGlobalConfig(){const file=await ghGetFile(cfg.siteRepo,GLOBAL
  $('globalMaintenanceEnabled').checked=GLOBAL_CONFIG.maintenance.enabled;$('globalMaintenanceTitle').value=GLOBAL_CONFIG.maintenance.title;$('globalMaintenanceMessage').value=GLOBAL_CONFIG.maintenance.message;
  $('globalSupportEnabled').checked=s.enabled;$('globalSupportTitle').value=s.title;$('globalSupportEmbed').value=s.embed;$('globalSupportHeight').value=s.height;
  
- $('globalDonationEnabled').checked=s.donation.enabled;$('globalDonationText').value=s.donation.text;$('globalDonationUrl').value=s.donation.url;$('globalDonationAmounts').value=s.donation.amounts.join(', ');
- $('globalThanksEnabled').checked=THANKS_CONFIG.enabled;$('globalThanksTitle').value=THANKS_CONFIG.title;$('globalThanksNames').value=THANKS_CONFIG.names.join('\n');syncSupportBlockLock();previewNotice();previewSupport();}
+ $('globalDonationEnabled').checked=s.enabled&&s.donation.enabled;$('globalDonationText').value=s.donation.text;$('globalDonationUrl').value=s.donation.url;$('globalDonationAmounts').value=s.donation.amounts.join(', ');
+ $('globalThanksEnabled').checked=s.enabled&&THANKS_CONFIG.enabled;$('globalThanksTitle').value=THANKS_CONFIG.title;$('globalThanksNames').value=THANKS_CONFIG.names.join('\n');previewNotice();previewSupport();}
+// Главный переключатель поддержки управляет всеми вложенными функциями.
+$('globalSupportEnabled')?.addEventListener('change',()=>{
+  if(!$('globalSupportEnabled').checked){
+    $('globalDonationEnabled').checked=false;
+    $('globalThanksEnabled').checked=false;
+  }
+});
 async function saveGlobalConfig(){
  const action=(prefix)=>{const enabled=$(prefix+'Enabled').checked,label=$(`${prefix}Label`).value.trim(),url=$(`${prefix}Url`).value.trim();if(!enabled)return {enabled:false,label,url};if(!label||!url)throw new Error('Для включённой кнопки уведомления укажите и название, и ссылку.');let parsed;try{parsed=new URL(url)}catch(e){throw new Error('Некорректная ссылка кнопки уведомления.')}if(!['https:','http:'].includes(parsed.protocol))throw new Error('Ссылка кнопки должна начинаться с http:// или https://.');return {enabled:true,label,url:parsed.href}};
  let primary,secondary;try{primary=action('globalNoticePrimary');secondary=action('globalNoticeSecondary')}catch(e){showMsg($('globalSettingsMsg'),e.message,false);return}
@@ -3250,8 +3234,8 @@ async function saveGlobalConfig(){
  const embed=$('globalSupportEmbed').value.trim();if(embed&&!extractSafeIframeSrc(embed)){showMsg($('globalSettingsMsg'),'Код виджета должен содержать iframe с HTTPS-адресом. Произвольный HTML/JavaScript не поддерживается.',false);return}
  const donationUrl=$('globalDonationUrl').value.trim();if(donationUrl){try{const du=new URL(donationUrl);if(!['https:','http:'].includes(du.protocol))throw new Error();}catch(e){showMsg($('globalSettingsMsg'),'Укажите корректную HTTPS/HTTP-ссылку для разовой поддержки.',false);return}}
  const amounts=$('globalDonationAmounts').value.split(/[;,\s]+/).filter(Boolean).map(Number);if(amounts.some(x=>!Number.isFinite(x)||x<=0)||amounts.length>12){showMsg($('globalSettingsMsg'),'Суммы пожертвований должны быть положительными числами (до 12 вариантов).',false);return}
- const support={enabled:$('globalSupportEnabled').checked,title:$('globalSupportTitle').value.trim()||'Поддержать проект',embed,height:Math.min(1000,Math.max(240,Number($('globalSupportHeight').value)||560)),donation:{enabled:$('globalDonationEnabled').checked,text:$('globalDonationText').value.trim()||'Поддержать проект',url:donationUrl,amounts}};
- const thanks={enabled:$('globalThanksEnabled').checked,title:$('globalThanksTitle').value.trim()||'Спасибо за поддержку!',names:$('globalThanksNames').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,100)};
+ const support={enabled:$('globalSupportEnabled').checked,title:$('globalSupportTitle').value.trim()||'Поддержать проект',embed,height:Math.min(1000,Math.max(240,Number($('globalSupportHeight').value)||560)),donation:{enabled:$('globalSupportEnabled').checked&&$('globalDonationEnabled').checked,text:$('globalDonationText').value.trim()||'Поддержать проект',url:donationUrl,amounts}};
+ const thanks={enabled:$('globalSupportEnabled').checked&&$('globalThanksEnabled').checked,title:$('globalThanksTitle').value.trim()||'Спасибо за поддержку!',names:$('globalThanksNames').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,100)};
  const old=GLOBAL_CONFIG.notification;const changed=JSON.stringify({...old,version:0})!==JSON.stringify({...notice,version:0});if(changed)notice.version=Math.max(1,Number(old.version)||1)+1;
  const next={notification:notice,maintenance,support};const btn=$('saveGlobalSettingsBtn');btn.disabled=true;showLoading('Сохранение глобальных настроек...');try{const existing=await ghGetFile(cfg.siteRepo,GLOBAL_CONFIG_PATH);await ghPutFile(cfg.siteRepo,GLOBAL_CONFIG_PATH,JSON.stringify(next,null,2),existing.sha,'xAdmin: update global client settings');const thanksExisting=await ghGetFile(cfg.siteRepo,THANKS_CONFIG_PATH);await ghPutFile(cfg.siteRepo,THANKS_CONFIG_PATH,JSON.stringify(thanks,null,2),thanksExisting.sha,'xAdmin: update supporters thanks list');GLOBAL_CONFIG=normalizeGlobalConfig(next);THANKS_CONFIG=thanks;showMsg($('globalSettingsMsg'),'Настройки сохранены. Благодарность участникам записана отдельно в system/thanks.json.',true)}catch(e){showMsg($('globalSettingsMsg'),e.message,false)}finally{btn.disabled=false;hideLoading()}}
 
