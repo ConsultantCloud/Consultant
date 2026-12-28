@@ -1,15 +1,15 @@
 {
   "notification": {
-    "enabled": false,
+    "enabled": true,
     "title": "Важное объявление",
-    "message": "",
-    "type": "info",
-    "version": 1,
+    "message": "Приложение будет не доступно: с 18:00 до 19:30",
+    "type": "important",
+    "version": 2,
     "actions": {
       "primary": {
-        "enabled": false,
-        "label": "",
-        "url": ""
+        "enabled": true,
+        "label": "Тест",
+        "url": "https://vk.com/"
       },
       "secondary": {
         "enabled": false,
