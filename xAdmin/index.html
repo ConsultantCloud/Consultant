@@ -205,13 +205,13 @@
 .admin-drawer.open{transform:translateX(0);visibility:visible}
 .admin-drawer-head{display:flex;align-items:center;justify-content:space-between;padding:4px 4px 22px;border-bottom:1px solid var(--border)}
 .admin-drawer-head strong{display:block;font-size:19px;margin-top:4px;color:var(--text)}
-.admin-drawer-kicker{font-size:10px;letter-spacing:2px;color:var(--accent);font-weight:800}
+.admin-drawer-kicker{font-size:10px;letter-spacing:2px;color:#fff;font-weight:800;text-transform:none}
 .admin-drawer-close{width:34px;height:34px;border:1px solid var(--border);border-radius:10px;background:var(--panel2);color:var(--text);font-size:24px;line-height:1;cursor:pointer}
 .admin-drawer-links{display:grid;gap:7px;padding-top:18px}
 .admin-drawer-links button{display:flex;align-items:center;gap:13px;width:100%;padding:12px;border:1px solid transparent;border-radius:11px;background:transparent;color:var(--text);text-align:left;font:600 14px system-ui;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
 .admin-drawer-links button:hover,.admin-drawer-links button.active{background:var(--panel2);border-color:var(--border)}
 .admin-drawer-links button:active{transform:scale(.985)}
-.drawer-icon{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border-radius:9px;background:var(--panel2);color:var(--accent)}.admin-drawer-close{display:grid;place-items:center;font-size:0}
+.drawer-icon{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border-radius:9px;background:var(--panel2);color:#fff}.admin-drawer-close{display:grid;place-items:center;font-size:0}
 .admin-drawer-foot{margin-top:auto;padding:14px 5px 2px;border-top:1px solid var(--border);font-size:11px;color:var(--muted)}
 body.drawer-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.admin-drawer,.admin-drawer-backdrop,.admin-drawer-links button{transition:none}}
@@ -233,7 +233,13 @@ body.drawer-open{overflow:hidden}
 .notice-type-option input:checked+.global-switch{background:var(--accent);border-color:var(--accent)}
 .notice-type-option input:checked+.global-switch .global-switch-thumb{transform:translateX(19px);background:#fff}
 .notice-type-option input:focus-visible+.global-switch{outline:2px solid var(--accent);outline-offset:3px}
-.support-extra-block{padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--panel2)}
+.support-extra-block{display:block;box-sizing:border-box;width:100%;max-width:100%;min-width:0;padding:14px!important;margin:14px 0 16px;border:1px solid var(--border);border-radius:12px;background:var(--panel2);overflow:hidden}
+.support-extra-block>*{min-width:0;max-width:100%;box-sizing:border-box}
+.support-extra-block .global-setting-row{width:100%;margin-bottom:14px}
+.support-extra-block .global-field-label{margin:12px 0 6px}
+.support-extra-block .setting-input{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;margin:0 0 12px}
+.support-extra-block textarea.setting-input{min-height:88px;resize:vertical}
+.support-extra-block .setting-input:last-child{margin-bottom:0}
 @media(max-width:520px){.notice-type-switches{grid-template-columns:1fr}.notice-type-option{padding:9px 10px}}
 .main-container,.card,.global-setting-block{min-width:0;max-width:100%}
 .setting-input,textarea,select{min-width:0;max-width:100%}
@@ -251,7 +257,7 @@ body.drawer-open{overflow:hidden}
 .admin-drawer-links{gap:9px;padding-top:20px;}
 .admin-drawer-links button{min-height:58px;padding:12px 14px;gap:14px;border-radius:12px;font-size:15px;line-height:1.3;}
 .drawer-icon{width:38px;height:38px;flex:0 0 38px;border-radius:11px;display:grid;place-items:center;}
-.drawer-icon svg{display:block;width:21px!important;height:21px!important;max-width:21px;max-height:21px;flex:none;overflow:visible;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;}
+.drawer-icon svg{color:#fff;display:block;width:21px!important;height:21px!important;max-width:21px;max-height:21px;flex:none;overflow:visible;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;}
 .admin-drawer-close{width:40px;height:40px;flex:0 0 40px;border-radius:11px;padding:0;display:grid;place-items:center;}
 .admin-drawer-close svg{display:block;width:20px!important;height:20px!important;flex:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
 .row{align-items:stretch;gap:9px;}
@@ -263,6 +269,8 @@ body.drawer-open{overflow:hidden}
  .admin-drawer-links button{min-height:58px;font-size:15px;padding:11px 12px;}
  .drawer-icon{width:38px;height:38px;flex-basis:38px;}
  .card{padding:14px;}
+ .support-extra-block{padding:12px!important;margin:12px 0 14px;width:100%;}
+ .support-extra-block .setting-input{width:100%;max-width:100%;min-width:0;}
 }
 </style>
 </head>
@@ -292,12 +300,12 @@ body.drawer-open{overflow:hidden}
 
 <div class="admin-drawer-backdrop" id="adminDrawerBackdrop" hidden></div>
 <aside class="admin-drawer" id="adminDrawer" aria-label="Навигация" aria-hidden="true">
-  <div class="admin-drawer-head"><div><span class="admin-drawer-kicker">XADMIN</span><strong>Навигация</strong></div><button type="button" class="admin-drawer-close" id="adminDrawerClose" aria-label="Закрыть меню"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="admin-drawer-head"><div><span class="admin-drawer-kicker">xAdmin</span><strong>Навигация</strong></div><button type="button" class="admin-drawer-close" id="adminDrawerClose" aria-label="Закрыть меню"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="admin-drawer-links">
-    <button type="button" data-drawer-section="titleCard"><span class="drawer-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>Главная</span></button>
-    <button type="button" data-drawer-section="globalSettingsCard"><span class="drawer-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.8z"/></svg></span><span>Глобальные настройки</span></button>
-    <button type="button" data-drawer-section="content"><span class="drawer-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg></span><span>Контент и файлы</span></button>
-    <button type="button" data-drawer-support><span class="drawer-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.8c0 5.2-8.8 10-8.8 10s-8.8-4.8-8.8-10a4.7 4.7 0 0 1 8.8-2.3 4.7 4.7 0 0 1 8.8 2.3z"/></svg></span><span>Поддержка проекта</span></button>
+    <button type="button" data-drawer-section="titleCard"><span class="drawer-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M9 20v-6h6v6"/></svg></span><span>Главная</span></button>
+    <button type="button" data-drawer-section="globalSettingsCard"><span class="drawer-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z"/><path d="m19.4 13.5 1.1.9-1.2 2.1-1.4-.5a7.6 7.6 0 0 1-1.5.9l-.2 1.5h-2.4l-.2-1.5a7.6 7.6 0 0 1-1.5-.9l-1.4.5-1.2-2.1 1.1-.9a7 7 0 0 1 0-1.8l-1.1-.9 1.2-2.1 1.4.5a7.6 7.6 0 0 1 1.5-.9l.2-1.5h2.4l.2 1.5a7.6 7.6 0 0 1 1.5.9l1.4-.5 1.2 2.1-1.1.9a7 7 0 0 1 0 1.8Z" transform="translate(-1.4 -1.1)"/></svg></span><span>Глобальные настройки</span></button>
+    <button type="button" data-drawer-section="content"><span class="drawer-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.8h8l4 4V20H6z"/><path d="M14 3.8V8h4M9 12h6M9 15.5h6"/></svg></span><span>Контент и файлы</span></button>
+    <button type="button" data-drawer-support><span class="drawer-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 8.8c0 5.1-8.8 10.1-8.8 10.1S3.2 13.9 3.2 8.8a4.7 4.7 0 0 1 8.8-2.4 4.7 4.7 0 0 1 8.8 2.4Z"/></svg></span><span>Поддержка проекта</span></button>
   </div>
   <div class="admin-drawer-foot">Панель управления xAdmin</div>
 </aside>
