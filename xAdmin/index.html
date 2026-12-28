@@ -169,6 +169,21 @@
 .fm-window{background:#141414;border-color:#383838}
 @media(max-width:600px){.main-container{padding:13px 12px 26px;gap:13px}.card{padding:15px}}
 
+
+  .global-setting-block{padding:13px 0;border-bottom:1px solid var(--border);margin-bottom:13px}
+  .global-setting-row{display:flex;align-items:center;gap:11px;margin:0 0 13px;cursor:pointer;user-select:none}
+  .global-setting-row input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+  .global-switch{position:relative;display:inline-flex;align-items:center;flex:0 0 46px;width:46px;height:27px;padding:3px;border:1px solid var(--border);border-radius:999px;background:var(--panel2);transition:background .2s,border-color .2s}
+  .global-switch-thumb{display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:var(--muted);color:#fff;transform:translateX(0);transition:transform .2s,background .2s;box-shadow:0 1px 3px rgba(0,0,0,.22)}
+  .global-switch-thumb svg{width:11px;height:11px;display:block}
+  .global-setting-row input:checked+.global-switch{background:var(--accent);border-color:var(--accent)}
+  .global-setting-row input:checked+.global-switch .global-switch-thumb{transform:translateX(19px);background:#fff;color:var(--accent)}
+  .global-setting-row input:focus-visible+.global-switch{outline:2px solid var(--accent);outline-offset:3px}
+  .global-setting-copy{display:flex;flex-direction:column;gap:3px;color:var(--text);font-size:13px}
+  .global-setting-copy b{font-size:14px}.global-setting-copy small{font-size:11px;color:var(--muted);line-height:1.35;font-weight:400}
+  .global-field-label{display:block;margin:10px 0 6px;font-size:12px;color:var(--muted)}
+  #globalSettingsCard textarea{min-height:84px;resize:vertical}
+  @media(prefers-reduced-motion:reduce){.global-switch,.global-switch-thumb{transition:none}}
 </style>
 </head>
 <body>
@@ -225,6 +240,40 @@
     <input type="text" class="setting-input" id="siteTitleInput" placeholder="Например: Мои тесты">
     <button class="btn btn-accent" id="saveTitleBtn">Сохранить название</button>
     <div class="status-msg" id="titleMsg"></div>
+  </div>
+
+  <div class="card hidden" id="globalSettingsCard">
+    <h2>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v2M12 19v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M3 12h2M19 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/><circle cx="12" cy="12" r="4"/></svg>
+      Глобальные настройки клиента
+    </h2>
+
+    <div class="global-setting-block">
+      <label class="global-setting-row">
+        <input type="checkbox" id="globalNoticeEnabled">
+        <span class="global-switch" aria-hidden="true"><span class="global-switch-thumb"><svg viewBox="0 0 16 16" fill="none"><path d="m3.5 8.2 2.9 2.8 6.1-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+        <span class="global-setting-copy"><b>Глобальное уведомление</b><small>Показывать сообщение всем пользователям при входе.</small></span>
+      </label>
+      <label class="global-field-label" for="globalNoticeTitle">Заголовок уведомления</label>
+      <input class="setting-input" id="globalNoticeTitle" type="text" maxlength="120" placeholder="Важное объявление">
+      <label class="global-field-label" for="globalNoticeMessage">Текст уведомления</label>
+      <textarea class="setting-input" id="globalNoticeMessage" rows="4" maxlength="2000" placeholder="Введите сообщение для пользователей"></textarea>
+    </div>
+
+    <div class="global-setting-block">
+      <label class="global-setting-row">
+        <input type="checkbox" id="globalMaintenanceEnabled">
+        <span class="global-switch" aria-hidden="true"><span class="global-switch-thumb"><svg viewBox="0 0 16 16" fill="none"><path d="m3.5 8.2 2.9 2.8 6.1-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+        <span class="global-setting-copy"><b>Режим технических работ</b><small>Скрыть клиент и показывать только экран обслуживания.</small></span>
+      </label>
+      <label class="global-field-label" for="globalMaintenanceTitle">Заголовок экрана</label>
+      <input class="setting-input" id="globalMaintenanceTitle" type="text" maxlength="120" placeholder="Технические работы">
+      <label class="global-field-label" for="globalMaintenanceMessage">Сообщение для пользователей</label>
+      <textarea class="setting-input" id="globalMaintenanceMessage" rows="3" maxlength="2000" placeholder="Ведутся технические работы. Попробуйте зайти позже."></textarea>
+    </div>
+    <button class="btn btn-accent" id="saveGlobalSettingsBtn" style="width:100%;">Сохранить глобальные настройки</button>
+    <div class="status-msg" id="globalSettingsMsg"></div>
+    <div class="hint" style="margin:10px 0 0;">Файл настроек: <b>X/system/config.json</b>. Изменения применяются ко всем пользователям клиента.</div>
   </div>
 
   <div class="card hidden" id="addCard">
@@ -2312,7 +2361,35 @@ async function fmTransfer(mode){
   const destination=await fmChooseDestination(FM.path);if(!destination)return;
   const destRepo=destination.repo,destBase=destination.path;
   for(const it of items)if(destRepo===FM.repo&&(destBase===it.path||destBase.startsWith(it.path+'/')))return uiAlert('Недопустимый путь','Нельзя копировать или перемещать папку внутрь самой себя.');
-  const plan=[];for(const it of items){const files=it.type==='file'?[it]:FM.tree.filter(f=>f.path.startsWith(it.path+'/'));for(const f of files){const suffix=it.type==='file'?'':f.path.slice(it.path.length+1);const newPath=[destBase,it.name,suffix].filter(Boolean).join('/');if(destRepo===FM.repo&&newPath===f.path)continue;plan.push({oldPath:f.path,newPath,sha:f.sha});}}
+  const plan=[];
+  for(const it of items){
+    const files=it.type==='file'?[it]:FM.tree.filter(f=>f.path.startsWith(it.path+'/'));
+    if(!files.length)continue;
+    let targetName=it.name;
+    const targetRoot=[destBase,targetName].filter(Boolean).join('/');
+    // При копировании в ту же папку исходный и целевой пути совпадают.
+    // Раньше это приводило к «успешному» копированию файла в самого себя.
+    if(mode==='copy'&&destRepo===FM.repo&&targetRoot===it.path){
+      const dot=it.type==='file'?targetName.lastIndexOf('.'): -1;
+      const stem=dot>0?targetName.slice(0,dot):targetName;
+      const ext=dot>0?targetName.slice(dot):'';
+      let n=1,candidate='';
+      do{
+        candidate=n===1?`${stem} (копия)${ext}`:`${stem} (копия ${n})${ext}`;
+        n++;
+        const candidateRoot=[destBase,candidate].filter(Boolean).join('/');
+        const occupied=FM.tree.some(x=>x.path===candidateRoot||x.path.startsWith(candidateRoot+'/'));
+        if(!occupied){targetName=candidate;break;}
+      }while(n<10000);
+      if(targetName===it.name)throw new Error(`Не удалось подобрать свободное имя для копии: ${it.name}`);
+    }
+    for(const f of files){
+      const suffix=it.type==='file'?'':f.path.slice(it.path.length+1);
+      const newPath=[destBase,targetName,suffix].filter(Boolean).join('/');
+      if(mode==='move'&&destRepo===FM.repo&&newPath===f.path)continue;
+      plan.push({oldPath:f.path,newPath,sha:f.sha});
+    }
+  }
   if(!plan.length)return uiAlert('Операция','Нет файлов для обработки.');
   const protectedPaths=new Set();for(const m of Object.values(DB?.tests||{}))if(m.repo===FM.repo){if(m.file)protectedPaths.add(m.file);for(const p of m.parts||[])protectedPaths.add(p);}for(const gf of (DB?.repos||[]).filter(r=>r.repo===FM.repo).flatMap(r=>r.groups||[]))protectedPaths.add(gf);for(const gf of ((MANIFEST?.groups||{})[FM.repo]||[]))protectedPaths.add(gf);
   if(mode==='move'&&destRepo!==FM.repo){const blocked=plan.filter(f=>protectedPaths.has(f.oldPath));if(blocked.length)return uiAlert('Файлы используются xAdmin',`Нельзя перемещать между репозиториями файлы, связанные с тестами или групповыми индексами: это потребовало бы миграции структуры базы. Используйте «Копировать в новый репозиторий» в разделе хранилища для переноса тестовой базы.\n\n${blocked.slice(0,10).map(f=>f.oldPath).join('\n')}`);}
@@ -2786,12 +2863,24 @@ async function cloneItem(type, d) {
     else if (type === 'fac') { oldUni = DB.universities[Number(d.ui)]; oldFac = oldUni.faculties[Number(d.fi)]; name = oldFac.name; }
     else if (type === 'course') { oldUni = DB.universities[Number(d.ui)]; oldFac = oldUni.faculties[Number(d.fi)]; oldCourse = oldFac.courses[Number(d.ci)]; name = oldCourse.name; }
     else if (type === 'subject') { oldUni = DB.universities[Number(d.ui)]; oldFac = oldUni.faculties[Number(d.fi)]; oldCourse = oldFac.courses[Number(d.ci)]; oldSubject = oldCourse.subjects[Number(d.si)]; name = oldSubject.name; }
-    else if (type === 'test') { name = DB.tests[d.tid]?.title || 'тест'; }
+    else if (type === 'test') {
+      oldUni = DB.universities[Number(currentPath.ui)];
+      oldFac = oldUni?.faculties?.[Number(currentPath.fi)];
+      oldCourse = oldFac?.courses?.[Number(currentPath.ci)];
+      oldSubject = oldCourse?.subjects?.[Number(currentPath.si)];
+      if (!oldSubject) throw new Error('Не удалось определить предмет, в котором находится тест. Обновите страницу и повторите попытку.');
+      name = DB.tests[d.tid]?.title || 'тест';
+      if (!(oldSubject.testIds || []).includes(d.tid)) throw new Error('Исходный тест не найден в списке текущего предмета.');
+    }
     const ok = await uiConfirm('Дублирование', `Создать копию «${name}»?\n\nТесты будут скопированы с новыми ID (вариант A).`, 'Дублировать', false);
     if (!ok) return;
     showLoading('Клонирование...');
     try {
-      if (type === 'test') { await cloneTestDeep(d.tid); }
+      if (type === 'test') {
+        const clonedTestId = await cloneTestDeep(d.tid);
+        oldSubject.testIds = oldSubject.testIds || [];
+        oldSubject.testIds.push(clonedTestId);
+      }
       else if (type === 'subject') { const cloned = await cloneSubjectDeep(oldSubject); oldCourse.subjects.push(cloned); }
       else if (type === 'course') { const cloned = await cloneCourseDeep(oldCourse); oldFac.courses.push(cloned); }
       else if (type === 'fac') { const cloned = await cloneFacultyDeep(oldFac); oldUni.faculties.push(cloned); }
@@ -2827,6 +2916,8 @@ function setConnStatus(state, text){
     loadManifestFromStorage();
     MANIFEST = MANIFEST || {};
     await loadChain();
+    await loadGlobalConfig();
+    $('globalSettingsCard').classList.remove('hidden');
     setConnStatus('online', 'Подключено');
     $('settingsCard').classList.add('hidden');
     $('titleCard').classList.remove('hidden');
@@ -2876,6 +2967,81 @@ async function reloadAll(){
     showLoading('Готово');
     setTimeout(hideLoading, 300);
   } catch(e){ hideLoading(); await uiAlert('Ошибка', e.message); }
+}
+
+const GLOBAL_CONFIG_PATH = 'X/system/config.json';
+let GLOBAL_CONFIG = {
+  notification: { enabled: false, title: 'Важное объявление', message: '', version: 1 },
+  maintenance: { enabled: false, title: 'Технические работы', message: 'Ведутся технические работы. Попробуйте зайти позже.' }
+};
+
+function normalizeGlobalConfig(raw){
+  const n = raw && typeof raw === 'object' ? raw : {};
+  const notice = n.notification && typeof n.notification === 'object' ? n.notification : {};
+  const maintenance = n.maintenance && typeof n.maintenance === 'object' ? n.maintenance : {};
+  return {
+    notification: {
+      enabled: notice.enabled === true,
+      title: typeof notice.title === 'string' ? notice.title : 'Важное объявление',
+      message: typeof notice.message === 'string' ? notice.message : '',
+      version: Number.isSafeInteger(Number(notice.version)) && Number(notice.version) > 0 ? Number(notice.version) : 1
+    },
+    maintenance: {
+      enabled: maintenance.enabled === true,
+      title: typeof maintenance.title === 'string' ? maintenance.title : 'Технические работы',
+      message: typeof maintenance.message === 'string' ? maintenance.message : 'Ведутся технические работы. Попробуйте зайти позже.'
+    }
+  };
+}
+
+async function loadGlobalConfig(){
+  const file = await ghGetFile(cfg.siteRepo, GLOBAL_CONFIG_PATH);
+  if (file.content){
+    let parsed;
+    try { parsed = JSON.parse(file.content); }
+    catch(e){ throw new Error('Файл X/system/config.json содержит некорректный JSON: ' + e.message); }
+    GLOBAL_CONFIG = normalizeGlobalConfig(parsed);
+  } else {
+    GLOBAL_CONFIG = normalizeGlobalConfig(null);
+  }
+  $('globalNoticeEnabled').checked = GLOBAL_CONFIG.notification.enabled;
+  $('globalNoticeTitle').value = GLOBAL_CONFIG.notification.title;
+  $('globalNoticeMessage').value = GLOBAL_CONFIG.notification.message;
+  $('globalMaintenanceEnabled').checked = GLOBAL_CONFIG.maintenance.enabled;
+  $('globalMaintenanceTitle').value = GLOBAL_CONFIG.maintenance.title;
+  $('globalMaintenanceMessage').value = GLOBAL_CONFIG.maintenance.message;
+}
+
+async function saveGlobalConfig(){
+  const notice = {
+    enabled: $('globalNoticeEnabled').checked,
+    title: $('globalNoticeTitle').value.trim() || 'Важное объявление',
+    message: $('globalNoticeMessage').value.trim(),
+    version: GLOBAL_CONFIG.notification.version
+  };
+  const maintenance = {
+    enabled: $('globalMaintenanceEnabled').checked,
+    title: $('globalMaintenanceTitle').value.trim() || 'Технические работы',
+    message: $('globalMaintenanceMessage').value.trim() || 'Ведутся технические работы. Попробуйте зайти позже.'
+  };
+  const oldNotice = GLOBAL_CONFIG.notification;
+  const noticeChanged = notice.title !== oldNotice.title || notice.message !== oldNotice.message || notice.enabled !== oldNotice.enabled;
+  if (noticeChanged) notice.version = Math.max(1, Number(oldNotice.version) || 1) + 1;
+  const next = { notification: notice, maintenance };
+  const btn = $('saveGlobalSettingsBtn');
+  btn.disabled = true;
+  showLoading('Сохранение глобальных настроек...');
+  try {
+    const existing = await ghGetFile(cfg.siteRepo, GLOBAL_CONFIG_PATH);
+    await ghPutFile(cfg.siteRepo, GLOBAL_CONFIG_PATH, JSON.stringify(next, null, 2), existing.sha, 'xAdmin: update global client settings');
+    GLOBAL_CONFIG = normalizeGlobalConfig(next);
+    showMsg($('globalSettingsMsg'), 'Глобальные настройки сохранены. Клиент получит их при следующей проверке.', true);
+  } catch(e){
+    showMsg($('globalSettingsMsg'), e.message, false);
+  } finally {
+    btn.disabled = false;
+    hideLoading();
+  }
 }
 
 async function saveSiteTitle(){
@@ -2972,6 +3138,7 @@ $('saveSettingsBtn').addEventListener('click', connect);
 $('logoutBtn').addEventListener('click', logout);
 $('headerLogoutBtn').addEventListener('click', logout);
 $('saveTitleBtn').addEventListener('click', saveSiteTitle);
+$('saveGlobalSettingsBtn').addEventListener('click', saveGlobalConfig);
 $('addUniversityBtn').addEventListener('click', addUniversity);
 $('addFacultyBtn').addEventListener('click', addFaculty);
 $('addCourseBtn').addEventListener('click', addCourse);
