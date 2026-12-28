@@ -185,6 +185,16 @@
   #globalSettingsCard textarea{min-height:84px;resize:vertical}
   .global-preview{border:1px solid var(--border);border-radius:10px;padding:14px;margin-top:12px;background:var(--panel2);font-size:13px}.global-preview p{color:var(--muted);margin:8px 0}.global-preview button{margin:4px 6px 0 0;padding:7px 10px;border:1px solid var(--border);border-radius:7px;background:var(--panel);color:var(--text)}
   @media(prefers-reduced-motion:reduce){.global-switch,.global-switch-thumb{transition:none}}
+
+/* Компактная навигация по разделам админ-панели */
+.admin-section-nav{display:none;position:sticky;top:58px;z-index:9;gap:6px;padding:8px 12px;margin:0 auto 8px;width:100%;max-width:840px;background:var(--bg);border-bottom:1px solid var(--border)}
+.admin-section-nav.visible{display:flex;flex-wrap:wrap}
+.admin-section-nav button{flex:1 1 auto;min-width:110px;padding:9px 10px;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:var(--text);font:600 12px system-ui;cursor:pointer}
+.admin-section-nav button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+#globalSettingsCard{padding:14px}
+#globalSettingsCard .global-setting-block{padding:10px 0;margin-bottom:8px}
+#globalSettingsCard .global-preview{padding:10px}
+@media(max-width:520px){.admin-section-nav{top:54px;padding:7px 8px;gap:5px}.admin-section-nav button{min-width:calc(50% - 5px);padding:8px 6px}}
 </style>
 </head>
 <body>
@@ -205,7 +215,14 @@
       Выход
     </button>
   </div>
+
 </header>
+
+<nav class="admin-section-nav" id="adminSectionNav" aria-label="Разделы админки">
+  <button type="button" data-admin-section="titleCard" class="active">Главная</button>
+  <button type="button" data-admin-section="globalSettingsCard">Глобальные настройки</button>
+  <button type="button" data-admin-section="content">Контент и файлы</button>
+</nav>
 
 <div class="main-container">
 
@@ -2927,7 +2944,26 @@ function setConnStatus(state, text){
   const el = $('connStatus');
   el.className = 'status ' + state;
   el.textContent = text;
-} async function connect(){
+
+}
+function activateAdminSection(section){
+  const nav=$('adminSectionNav');if(!nav)return;
+  const title=$('titleCard'),global=$('globalSettingsCard'),add=$('addCard'),list=$('listCard');
+  [title,global,add,list].forEach(el=>el?.classList.add('hidden'));
+  if(section==='titleCard')title?.classList.remove('hidden');
+  else if(section==='globalSettingsCard')global?.classList.remove('hidden');
+  else if(section==='content'){add?.classList.remove('hidden');list?.classList.remove('hidden');}
+  nav.querySelectorAll('button[data-admin-section]').forEach(btn=>btn.classList.toggle('active',btn.dataset.adminSection===section));
+}
+function showAdminNavigation(){
+  const nav=$('adminSectionNav');if(!nav)return;
+  nav.classList.add('visible');
+  activateAdminSection('titleCard');
+}
+$('adminSectionNav')?.addEventListener('click',e=>{
+  const btn=e.target.closest('button[data-admin-section]');if(btn)activateAdminSection(btn.dataset.adminSection);
+});
+async function connect(){
   cfg.token = $('tokenInput').value.trim();
   cfg.siteRepo = $('repoInput').value.trim();
   if (!cfg.token || !cfg.siteRepo) { showMsg($('settingsMsg'), 'Заполните токен и репозиторий', false); return; }
@@ -2938,12 +2974,9 @@ function setConnStatus(state, text){
     MANIFEST = MANIFEST || {};
     await loadChain();
     await loadGlobalConfig();
-    $('globalSettingsCard').classList.remove('hidden');
     setConnStatus('online', 'Подключено');
     $('settingsCard').classList.add('hidden');
-    $('titleCard').classList.remove('hidden');
-    $('addCard').classList.remove('hidden');
-    $('listCard').classList.remove('hidden');
+    showAdminNavigation();
     $('headerStorageBtn').classList.remove('hidden');
     $('headerLogoutBtn').classList.remove('hidden');
     $('siteTitleInput').value = DB.siteTitle || 'Тесты';
@@ -2966,7 +2999,9 @@ async function logout(){
   testCache.clear();
   $('tokenInput').value = ''; $('repoInput').value = '';
   $('settingsCard').classList.remove('hidden');
+  $('adminSectionNav')?.classList.remove('visible');
   $('titleCard').classList.add('hidden');
+  $('globalSettingsCard').classList.add('hidden');
   $('addCard').classList.add('hidden');
   $('listCard').classList.add('hidden');
   $('headerStorageBtn').classList.add('hidden');
