@@ -6,7 +6,7 @@
     "version": 2
   },
   "maintenance": {
-    "enabled": true,
+    "enabled": false,
     "title": "Технические работы",
     "message": "Ведутся технические работы. Попробуйте зайти позже."
   }
