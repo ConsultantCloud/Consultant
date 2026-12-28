@@ -3590,6 +3590,7 @@ document.getElementById('globalNoticeClose')?.addEventListener('click', dismissG
 function safeSupportFrameSource(code){const m=String(code||'').match(/<iframe\b[^>]*\bsrc\s*=\s*["'](https:\/\/[^"']+)["'][^>]*>/i);if(!m)return '';try{const u=new URL(m[1]);return u.protocol==='https:'?u.href:''}catch(e){return ''}}
 function getAvailableSupportSections(s){
   const sections=[];
+  if(s?.enabled!==true)return sections;
   const widgetUrl=safeSupportFrameSource(s.embed);
   if(widgetUrl)sections.push({id:'widget',label:'Виджет',title:s.title||'Поддержать проект'});
   if(s.donation?.enabled===true&&typeof s.donation.url==='string'&&s.donation.url.trim())sections.push({id:'donation',label:'Разовая поддержка',title:s.donation.text||'Разовая поддержка'});
@@ -3600,7 +3601,7 @@ function applySupportSettings(config){
   const btn=document.getElementById('openSupportBtn');
   if(!btn)return;
   const s=config?.support||{};
-  btn.hidden=!(s.enabled===true&&getAvailableSupportSections(s).length>0);
+  btn.hidden=!(s.enabled===true && getAvailableSupportSections(s).length>0);
 }
 function openSupportModal(){
   const s=GLOBAL_CLIENT_CONFIG.support||{};
