@@ -502,7 +502,7 @@ html[data-scheme="light"] .user-avatar{background:var(--panel2); color:var(--tex
 .global-notice-card[data-type="important"] .global-notice-icon{color:#e5b93f}.global-notice-card[data-type="critical"] .global-notice-icon{color:#e05252}.global-notice-card[data-type="success"] .global-notice-icon{color:#2ecc71}
 .global-notice-actions{display:flex;flex-direction:column;gap:8px;margin:-6px 0 12px}.global-notice-action{display:block;text-align:center;text-decoration:none;padding:12px;border-radius:9px;font:600 14px system-ui;background:var(--btn-bg);color:var(--btn-text)}.global-notice-action.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
 .global-notice-card[data-type] .global-notice-icon{background:var(--panel2);color:var(--notice-color,#4a9eff)}.global-notice-card:before{content:none;display:none}
-.support-extra-content{padding:0 16px 16px;display:grid;gap:12px}.support-donate-link{display:block;text-align:center;padding:13px;border-radius:10px;background:var(--btn-bg);color:var(--btn-text);text-decoration:none;font-weight:700}.support-amounts{display:flex;flex-wrap:wrap;gap:8px}.support-amounts a{padding:8px 13px;border:1px solid var(--border);border-radius:999px;color:var(--text);text-decoration:none;font-size:13px}.support-thanks{padding:12px;border-radius:10px;background:var(--panel2);color:var(--muted);font-size:13px;line-height:1.6}.support-thanks b{display:block;color:var(--text);margin-bottom:5px}
+#supportModal .support-extra-content{padding:0 16px 16px;display:flex;flex-direction:column;gap:14px;min-width:0;overflow:hidden}.support-tabs{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px 0}.support-tab{appearance:none;border:1px solid var(--border);background:var(--panel2);color:var(--muted);border-radius:9px;padding:9px 13px;font:inherit;font-size:13px;cursor:pointer;min-width:0}.support-tab[aria-selected="true"]{background:var(--btn-bg);color:var(--btn-text);border-color:transparent}.support-panel{display:flex;flex-direction:column;gap:12px;min-width:0}.support-panel[hidden],.support-tabs[hidden]{display:none!important}.support-donate-link{display:block;text-align:center;padding:13px;border-radius:10px;background:var(--btn-bg);color:var(--btn-text);text-decoration:none;font-weight:700;overflow-wrap:anywhere}.support-amounts{display:flex;flex-wrap:wrap;gap:8px}.support-amounts a{padding:8px 13px;border:1px solid var(--border);border-radius:999px;color:var(--text);text-decoration:none;font-size:13px}.support-thanks{padding:12px;border-radius:10px;background:var(--panel2);color:var(--muted);font-size:13px;line-height:1.5;min-width:0}.support-thanks b{display:block;color:var(--text);margin-bottom:10px}.support-thanks-list{display:flex;flex-direction:column;gap:8px;max-height:min(42vh,300px);overflow-y:auto;overscroll-behavior:contain;padding:2px 4px 2px 0}.support-thanks-name{display:block;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:var(--text);overflow-wrap:anywhere;word-break:break-word}.support-frame-wrap{padding:10px;overflow:auto;min-width:0}.support-frame-wrap[hidden]{display:none!important}.support-frame-wrap iframe{display:block;width:100%;border:0;border-radius:9px;background:#fff;max-height:72vh}
 #supportModal{position:fixed;inset:0;z-index:9980;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.72);backdrop-filter:blur(5px)}#supportModal.show{display:flex}.support-dialog{width:min(100%,620px);max-height:92vh;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.4)}.support-dialog-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--border);gap:12px}.support-dialog-title{font-size:16px;font-weight:700;color:var(--text)}.support-dialog-close{border:0;background:transparent;color:var(--muted);font-size:26px;line-height:1;cursor:pointer;padding:2px 6px}.support-frame-wrap{padding:10px;overflow:auto}.support-frame-wrap iframe{display:block;width:100%;border:0;border-radius:9px;background:#fff;max-height:72vh}
 @media(prefers-reduced-motion:reduce){#globalNoticeOverlay{backdrop-filter:none;-webkit-backdrop-filter:none}}
 </style>
@@ -775,7 +775,7 @@ html[data-scheme="light"] .user-avatar{background:var(--panel2); color:var(--tex
     <button class="global-notice-close" id="globalNoticeClose" type="button">Понятно</button>
   </div>
 </div>
-<div id="supportModal" role="dialog" aria-modal="true" aria-labelledby="supportModalTitle"><div class="support-dialog"><div class="support-dialog-head"><div class="support-dialog-title" id="supportModalTitle">Поддержать проект</div><button class="support-dialog-close" id="closeSupportBtn" type="button" aria-label="Закрыть">×</button></div><div class="support-frame-wrap" id="supportFrameWrap"></div><div class="support-extra-content" id="supportExtraContent"></div></div></div>
+<div id="supportModal" role="dialog" aria-modal="true" aria-labelledby="supportModalTitle"><div class="support-dialog"><div class="support-dialog-head"><div class="support-dialog-title" id="supportModalTitle">Поддержать проект</div><button class="support-dialog-close" id="closeSupportBtn" type="button" aria-label="Закрыть">×</button></div><div class="support-tabs" id="supportTabs" role="tablist" aria-label="Разделы поддержки" hidden></div><div class="support-frame-wrap" id="supportFrameWrap"></div><div class="support-extra-content" id="supportExtraContent"></div></div></div>
 
 <canvas id="shareCanvas" style="display:none;"></canvas>
 
@@ -3586,9 +3586,107 @@ async function showGlobalNoticeIfNeeded(){
 document.getElementById('globalNoticeClose')?.addEventListener('click', dismissGlobalNotice);
 
 function safeSupportFrameSource(code){const m=String(code||'').match(/<iframe\b[^>]*\bsrc\s*=\s*["'](https:\/\/[^"']+)["'][^>]*>/i);if(!m)return '';try{const u=new URL(m[1]);return u.protocol==='https:'?u.href:''}catch(e){return ''}}
-function applySupportSettings(config){const btn=document.getElementById('openSupportBtn');if(!btn)return;const s=config?.support||{};const src=safeSupportFrameSource(s.embed);btn.hidden=!(s.enabled&&(src||(s.donation?.enabled&&s.donation?.url)||(s.thanks?.enabled&&s.thanks?.names?.length)));document.getElementById('supportModalTitle').textContent=s.title||'Поддержать проект';}
-function openSupportModal(){const s=GLOBAL_CLIENT_CONFIG.support||{};const src=safeSupportFrameSource(s.embed);if(!s.enabled)return;const wrap=document.getElementById('supportFrameWrap'),extra=document.getElementById('supportExtraContent');wrap.replaceChildren();extra.replaceChildren();if(src){const frame=document.createElement('iframe');frame.src=src;frame.title=s.title||'Виджет поддержки';frame.loading='lazy';frame.referrerPolicy='strict-origin-when-cross-origin';frame.sandbox='allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin';frame.style.height=Math.min(1000,Math.max(240,Number(s.height)||560))+'px';wrap.appendChild(frame)}else wrap.style.display='none';if(s.donation?.enabled&&s.donation.url){const area=document.createElement('div');const amounts=document.createElement('div');amounts.className='support-amounts';(s.donation.amounts||[]).forEach(amount=>{const link=document.createElement('a');link.href=s.donation.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=String(amount);amounts.appendChild(link)});const main=document.createElement('a');main.className='support-donate-link';main.href=s.donation.url;main.target='_blank';main.rel='noopener noreferrer';main.textContent=s.donation.text||'Поддержать проект';area.append(main,amounts);extra.appendChild(area)}if(s.thanks?.enabled&&(s.thanks.names||[]).length){const thanks=document.createElement('div');thanks.className='support-thanks';const title=document.createElement('b');title.textContent=s.thanks.title||'Спасибо за поддержку!';thanks.appendChild(title);const names=document.createElement('div');names.textContent=s.thanks.names.join(' · ');thanks.appendChild(names);extra.appendChild(thanks)}document.getElementById('supportModal').classList.add('show');}
-function closeSupportModal(){document.getElementById('supportModal').classList.remove('show');document.getElementById('supportFrameWrap').replaceChildren();document.getElementById('supportFrameWrap').style.display='';document.getElementById('supportExtraContent').replaceChildren();}
+function getAvailableSupportSections(s){
+  const sections=[];
+  const widgetUrl=safeSupportFrameSource(s.embed);
+  if(widgetUrl)sections.push({id:'widget',label:'Виджет',title:s.title||'Поддержать проект'});
+  if(s.donation?.enabled===true&&typeof s.donation.url==='string'&&s.donation.url.trim())sections.push({id:'donation',label:'Разовая поддержка',title:s.donation.text||'Разовая поддержка'});
+  if(s.thanks?.enabled===true&&Array.isArray(s.thanks.names)&&s.thanks.names.length)sections.push({id:'thanks',label:'Благодарность',title:s.thanks.title||'Благодарность участникам'});
+  return sections;
+}
+function applySupportSettings(config){
+  const btn=document.getElementById('openSupportBtn');
+  if(!btn)return;
+  const s=config?.support||{};
+  btn.hidden=!(s.enabled===true&&getAvailableSupportSections(s).length>0);
+}
+function openSupportModal(){
+  const s=GLOBAL_CLIENT_CONFIG.support||{};
+  if(s.enabled!==true)return;
+  const sections=getAvailableSupportSections(s);
+  if(!sections.length)return;
+  const modal=document.getElementById('supportModal');
+  const titleEl=document.getElementById('supportModalTitle');
+  const tabs=document.getElementById('supportTabs');
+  const wrap=document.getElementById('supportFrameWrap');
+  const extra=document.getElementById('supportExtraContent');
+  wrap.replaceChildren();extra.replaceChildren();tabs.replaceChildren();
+  wrap.hidden=true;tabs.hidden=sections.length<2;
+  titleEl.textContent=sections.length===1?sections[0].title:(s.title||'Поддержать проект');
+  const panels=new Map();
+  const setActive=(id)=>{
+    sections.forEach(section=>{
+      const panel=panels.get(section.id);
+      if(panel)panel.hidden=section.id!==id;
+    });
+    [...tabs.querySelectorAll('.support-tab')].forEach(button=>{
+      const active=button.dataset.section===id;
+      button.setAttribute('aria-selected',active?'true':'false');
+      button.tabIndex=active?0:-1;
+    });
+    const active=sections.find(section=>section.id===id);
+    if(active&&sections.length>1)titleEl.textContent=s.title||'Поддержать проект';
+  };
+  sections.forEach((section,index)=>{
+    if(sections.length>1){
+      const tab=document.createElement('button');
+      tab.type='button';tab.className='support-tab';tab.role='tab';
+      tab.dataset.section=section.id;tab.textContent=section.label;
+      tab.addEventListener('click',()=>setActive(section.id));
+      tabs.appendChild(tab);
+    }
+    if(section.id==='widget'){
+      const src=safeSupportFrameSource(s.embed);
+      const frame=document.createElement('iframe');
+      frame.src=src;frame.title=s.title||'Виджет поддержки';frame.loading='lazy';
+      frame.referrerPolicy='strict-origin-when-cross-origin';
+      frame.sandbox='allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin';
+      frame.style.height=Math.min(1000,Math.max(240,Number(s.height)||560))+'px';
+      wrap.appendChild(frame);wrap.hidden=false;
+      panels.set('widget',wrap);
+    }else{
+      const panel=document.createElement('section');
+      panel.className='support-panel';panel.dataset.section=section.id;
+      if(section.id==='donation'){
+        const amounts=document.createElement('div');amounts.className='support-amounts';
+        (Array.isArray(s.donation.amounts)?s.donation.amounts:[]).forEach(amount=>{
+          const link=document.createElement('a');link.href=s.donation.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=String(amount);amounts.appendChild(link);
+        });
+        const main=document.createElement('a');main.className='support-donate-link';
+        main.href=s.donation.url;main.target='_blank';main.rel='noopener noreferrer';
+        main.textContent=s.donation.text||'Поддержать проект';
+        panel.append(main);if(amounts.childElementCount)panel.appendChild(amounts);
+      }else if(section.id==='thanks'){
+        const thanks=document.createElement('div');thanks.className='support-thanks';
+        const heading=document.createElement('b');heading.textContent=s.thanks.title||'Благодарность участникам';
+        const list=document.createElement('div');list.className='support-thanks-list';list.setAttribute('aria-label','Список участников');
+        s.thanks.names.slice(0,100).forEach(name=>{
+          if(typeof name!=='string'||!name.trim())return;
+          const item=document.createElement('div');item.className='support-thanks-name';item.textContent=name;list.appendChild(item);
+        });
+        thanks.append(heading,list);panel.appendChild(thanks);
+      }
+      extra.appendChild(panel);panels.set(section.id,panel);
+    }
+  });
+  if(sections.length>1){
+    const first=sections[0].id;
+    // Keep the widget in the same tab system as the other sections.
+    sections.forEach(section=>{const panel=panels.get(section.id);if(panel)panel.hidden=true;});
+    setActive(first);
+    // The iframe wrapper is a panel too; toggle it through the same active state.
+    const originalSetActive=setActive;
+    const activate=(id)=>{originalSetActive(id);wrap.hidden=id!=='widget';};
+    tabs.querySelectorAll('.support-tab').forEach(button=>button.addEventListener('click',()=>activate(button.dataset.section)));
+    activate(first);
+  }else{
+    const only=sections[0];
+    if(only.id==='widget')wrap.hidden=false;
+    else {const panel=panels.get(only.id);if(panel)panel.hidden=false;}
+  }
+  modal.classList.add('show');
+}
+function closeSupportModal(){document.getElementById('supportModal').classList.remove('show');const wrap=document.getElementById('supportFrameWrap');wrap.replaceChildren();wrap.hidden=true;wrap.style.display='';document.getElementById('supportExtraContent').replaceChildren();const tabs=document.getElementById('supportTabs');tabs.replaceChildren();tabs.hidden=true;}
 document.getElementById('openSupportBtn')?.addEventListener('click',openSupportModal);document.getElementById('closeSupportBtn')?.addEventListener('click',closeSupportModal);document.getElementById('supportModal')?.addEventListener('click',e=>{if(e.target.id==='supportModal')closeSupportModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSupportModal()});
 async function refreshGlobalClientConfig(){
   try {
