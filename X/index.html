@@ -493,15 +493,15 @@ html[data-scheme="light"] .user-avatar{background:var(--panel2); color:var(--tex
 .global-maintenance-message{font-size:14px;line-height:1.6;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}
 #globalNoticeOverlay{position:fixed;inset:0;z-index:9990;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.68);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
 #globalNoticeOverlay.show{display:flex}
-.global-notice-card{width:100%;max-width:390px;padding:23px 20px 18px;border:1px solid var(--border);border-radius:16px;background:var(--panel);box-shadow:0 22px 70px rgba(0,0,0,.35)}
+.global-notice-card{width:100%;max-width:390px;padding:23px 20px 18px;border:0;border-radius:16px;background:var(--panel);box-shadow:0 22px 70px rgba(0,0,0,.35)}
 .global-notice-icon{width:46px;height:46px;margin:0 auto 14px;display:grid;place-items:center;border-radius:14px;background:rgba(74,158,255,.13);color:var(--accent)}
 .global-notice-icon svg{width:24px;height:24px}
 .global-notice-title{font-size:18px;line-height:1.3;font-weight:750;text-align:center;margin-bottom:9px;color:var(--text)}
 .global-notice-message{font-size:14px;line-height:1.55;text-align:center;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:20px}
 .global-notice-close{width:100%;min-height:46px;border:0;border-radius:9px;background:var(--btn-bg);color:var(--btn-text);font:600 14px system-ui;cursor:pointer}
-.global-notice-card[data-type="important"] .global-notice-icon{background:rgba(229,185,63,.15);color:#e5b93f}.global-notice-card[data-type="critical"] .global-notice-icon{background:rgba(224,82,82,.15);color:#e05252}.global-notice-card[data-type="success"] .global-notice-icon{background:rgba(46,204,113,.15);color:#2ecc71}
+.global-notice-card[data-type="important"] .global-notice-icon{color:#e5b93f}.global-notice-card[data-type="critical"] .global-notice-icon{color:#e05252}.global-notice-card[data-type="success"] .global-notice-icon{color:#2ecc71}
 .global-notice-actions{display:flex;flex-direction:column;gap:8px;margin:-6px 0 12px}.global-notice-action{display:block;text-align:center;text-decoration:none;padding:12px;border-radius:9px;font:600 14px system-ui;background:var(--btn-bg);color:var(--btn-text)}.global-notice-action.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
-.global-notice-card{border-color:var(--notice-color,#4a9eff)}.global-notice-card[data-type] .global-notice-icon{background:color-mix(in srgb,var(--notice-color,#4a9eff) 15%,transparent);color:var(--notice-color,#4a9eff)}.global-notice-card:before{content:"";display:block;height:3px;border-radius:9px;background:var(--notice-color,#4a9eff);margin:-23px -20px 20px}
+.global-notice-card[data-type] .global-notice-icon{background:var(--panel2);color:var(--notice-color,#4a9eff)}.global-notice-card:before{content:none;display:none}
 .support-extra-content{padding:0 16px 16px;display:grid;gap:12px}.support-donate-link{display:block;text-align:center;padding:13px;border-radius:10px;background:var(--btn-bg);color:var(--btn-text);text-decoration:none;font-weight:700}.support-amounts{display:flex;flex-wrap:wrap;gap:8px}.support-amounts a{padding:8px 13px;border:1px solid var(--border);border-radius:999px;color:var(--text);text-decoration:none;font-size:13px}.support-thanks{padding:12px;border-radius:10px;background:var(--panel2);color:var(--muted);font-size:13px;line-height:1.6}.support-thanks b{display:block;color:var(--text);margin-bottom:5px}
 #supportModal{position:fixed;inset:0;z-index:9980;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.72);backdrop-filter:blur(5px)}#supportModal.show{display:flex}.support-dialog{width:min(100%,620px);max-height:92vh;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.4)}.support-dialog-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--border);gap:12px}.support-dialog-title{font-size:16px;font-weight:700;color:var(--text)}.support-dialog-close{border:0;background:transparent;color:var(--muted);font-size:26px;line-height:1;cursor:pointer;padding:2px 6px}.support-frame-wrap{padding:10px;overflow:auto}.support-frame-wrap iframe{display:block;width:100%;border:0;border-radius:9px;background:#fff;max-height:72vh}
 @media(prefers-reduced-motion:reduce){#globalNoticeOverlay{backdrop-filter:none;-webkit-backdrop-filter:none}}
@@ -3562,11 +3562,15 @@ async function getDismissedGlobalNoticeVersion(){
   return String(value || '');
 }
 
-async function dismissGlobalNotice(){
+function dismissGlobalNotice(){
   const version = String(GLOBAL_CLIENT_CONFIG.notification.version || 1);
-  try { localStorage.setItem(GLOBAL_NOTICE_DISMISSED_KEY, version); } catch(e) {}
-  await cloudSet(GLOBAL_NOTICE_DISMISSED_KEY, version);
+  // Закрываем окно немедленно: сетевое сохранение не должно блокировать кнопку.
   document.getElementById('globalNoticeOverlay')?.classList.remove('show');
+  try { localStorage.setItem(GLOBAL_NOTICE_DISMISSED_KEY, version); } catch(e) {}
+  // Синхронизация с облаком выполняется в фоне и не мешает закрытию окна.
+  Promise.resolve().then(() => cloudSet(GLOBAL_NOTICE_DISMISSED_KEY, version)).catch(e => {
+    console.warn('Не удалось сохранить статус закрытия уведомления:', e);
+  });
 }
 
 async function showGlobalNoticeIfNeeded(){
