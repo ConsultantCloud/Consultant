@@ -1,0 +1,13 @@
+{
+  "notification": {
+    "enabled": true,
+    "title": "Важное объявление",
+    "message": "",
+    "version": 2
+  },
+  "maintenance": {
+    "enabled": false,
+    "title": "Технические работы",
+    "message": "Ведутся технические работы. Попробуйте зайти позже."
+  }
+}
