@@ -273,7 +273,7 @@
     </div>
     <button class="btn btn-accent" id="saveGlobalSettingsBtn" style="width:100%;">Сохранить глобальные настройки</button>
     <div class="status-msg" id="globalSettingsMsg"></div>
-    <div class="hint" style="margin:10px 0 0;">Файл настроек: <b>X/system/config.json</b>. Изменения применяются ко всем пользователям клиента.</div>
+    <div class="hint" style="margin:10px 0 0;">Файл настроек: <b>system/config.json</b>. Изменения применяются ко всем пользователям клиента.</div>
   </div>
 
   <div class="card hidden" id="addCard">
@@ -2969,7 +2969,7 @@ async function reloadAll(){
   } catch(e){ hideLoading(); await uiAlert('Ошибка', e.message); }
 }
 
-const GLOBAL_CONFIG_PATH = 'X/system/config.json';
+const GLOBAL_CONFIG_PATH = 'system/config.json';
 let GLOBAL_CONFIG = {
   notification: { enabled: false, title: 'Важное объявление', message: '', version: 1 },
   maintenance: { enabled: false, title: 'Технические работы', message: 'Ведутся технические работы. Попробуйте зайти позже.' }
@@ -2999,7 +2999,7 @@ async function loadGlobalConfig(){
   if (file.content){
     let parsed;
     try { parsed = JSON.parse(file.content); }
-    catch(e){ throw new Error('Файл X/system/config.json содержит некорректный JSON: ' + e.message); }
+    catch(e){ throw new Error('Файл system/config.json содержит некорректный JSON: ' + e.message); }
     GLOBAL_CONFIG = normalizeGlobalConfig(parsed);
   } else {
     GLOBAL_CONFIG = normalizeGlobalConfig(null);
