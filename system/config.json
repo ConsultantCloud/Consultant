@@ -3,14 +3,14 @@
     "enabled": true,
     "title": "Важное объявление",
     "message": "Приложение будет не доступно: с 18:00 до 19:30",
-    "type": "success",
+    "type": "critical",
     "colors": {
       "info": "#4a9eff",
       "important": "#e5b93f",
       "critical": "#e05252",
       "success": "#2ecc71"
     },
-    "version": 3,
+    "version": 4,
     "actions": {
       "primary": {
         "enabled": true,
