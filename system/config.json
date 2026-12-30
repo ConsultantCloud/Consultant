@@ -1,8 +1,8 @@
 {
   "notification": {
     "enabled": true,
-    "title": "Важное объявление",
-    "message": "Тест по физиотерапии в стоматологии добавлен.",
+    "title": "С Новым 2027 годом!",
+    "message": "Желаем здоровья, счастья, благополучия и успехов! Пусть все проблемы решаются сами, а рабочие задачи выполняются без нашего участия.\n\nС уважением, команда из одного человека!",
     "type": "success",
     "colors": {
       "info": "#4a9eff",
@@ -10,7 +10,7 @@
       "critical": "#e05252",
       "success": "#2ecc71"
     },
-    "version": 5,
+    "version": 6,
     "actions": {
       "primary": {
         "enabled": false,
@@ -28,22 +28,5 @@
     "enabled": false,
     "title": "Технические работы",
     "message": "Ведутся технические работы. Попробуйте зайти позже."
-  },
-  "support": {
-    "enabled": true,
-    "title": "Поддержать проект",
-    "embed": "<div style=\"left: 0; width: 100%; height: 352px; position: relative;\"><iframe src=\"https://open.spotify.com/embed/album/2ODvWsOgouMbaA5xf0RkJe?utm_source=oembed\" style=\"top: 0; left: 0; width: 100%; height: 100%; position: absolute; border: 0; border-radius: 12px;\" allowfullscreen allow=\"clipboard-write *; encrypted-media *; fullscreen *; picture-in-picture *;\"></iframe></div>",
-    "height": 560,
-    "donation": {
-      "enabled": true,
-      "text": "Поддержать проект",
-      "url": "",
-      "amounts": [
-        5,
-        10,
-        20,
-        50
-      ]
-    }
   }
 }
