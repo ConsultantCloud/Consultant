@@ -263,27 +263,33 @@ body.drawer-open{overflow:hidden}
  .card{padding:14px;}
 }
 
-/* Главная xAdmin — тёмно-серая панель и ровная геометрия */
-#titleCard{background:#141414;border-color:#303030;padding:20px}
-.dashboard-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:22px;min-width:0}
-.dashboard-heading-copy{min-width:0;flex:1}.dashboard-head h2{font-size:20px;line-height:1.25;margin:2px 0 0;font-weight:750;letter-spacing:-.025em}
-.dashboard-subtitle{font-size:13px;color:#929292;line-height:1.45;margin-top:7px;overflow-wrap:anywhere}
-.dashboard-refresh{flex:0 0 auto;min-height:44px;padding:0 17px;background:#fff!important;color:#111!important;border:1px solid #e8e8e8!important;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:14px;font-weight:700;line-height:1;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.2)}
-.dashboard-refresh:hover{background:#ededed!important;border-color:#ededed!important}.dashboard-refresh:active{transform:translateY(1px)}.dashboard-refresh svg{display:block;width:19px;height:19px;min-width:19px;min-height:19px;flex:0 0 19px;align-self:center;overflow:visible;stroke:#111;stroke-width:2;}
-.project-connection{background:#1b1b1b;border:1px solid #343434;border-radius:17px;padding:17px 18px;margin-bottom:16px;min-width:0}
-.project-connection-top,.dashboard-overall-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.project-connection-top>span{font-size:11px;letter-spacing:.16em;font-weight:800;color:#a5a5a5}
-.online-badge{display:inline-flex;align-items:center;justify-content:center;padding:7px 11px;border-radius:8px;background:rgba(46,204,113,.12);color:#39c985;font-size:11px;letter-spacing:.1em;font-weight:800;white-space:nowrap}
-.project-main{display:flex;align-items:center;gap:14px;margin:17px 0 15px;min-width:0}.project-github-mark{width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;border-radius:14px;background:#292929;color:#f5f5f5}
-.project-identity{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}.project-identity strong{font-size:22px;line-height:1.2;color:#f2f2f2;overflow-wrap:anywhere}.project-identity span{font-size:14px;color:#999;overflow-wrap:anywhere}
-.project-open-link{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;color:#a5a5a5;border-radius:8px}.project-open-link:hover{background:#292929;color:#fff}
-.project-connection-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}.project-branch{display:inline-flex;align-items:center;gap:9px;color:#aab8c9;font-size:14px;font-weight:600}.project-branch svg{display:block;width:20px;height:20px;min-width:20px;min-height:20px;flex:0 0 20px;align-self:center;stroke:#aab8c9;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;overflow:visible}.project-connected{color:#39c985;font-size:13px;font-weight:650;white-space:nowrap}
-.dashboard-overall{background:#1c1c1c;border:1px solid #343434;border-radius:16px;padding:16px 18px;margin-bottom:14px}.dashboard-overall-top strong{font-size:17px;color:#ededed;line-height:1.3}.dashboard-overall-top strong:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#39c985;margin:0 9px 1px 0}.dashboard-overall p{font-size:13px;color:#a0a0a0;line-height:1.5;margin-top:9px}
-.dashboard-status-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:0 0 18px}.dashboard-state{min-width:0;min-height:98px;padding:12px;border:1px solid #303030;border-radius:13px;background:#1b1b1b;display:flex;flex-direction:column;justify-content:space-between;gap:10px}.dashboard-state-label{font-size:12px;color:#999;font-weight:650;line-height:1.3}.dashboard-state-value{font-size:14px;color:#eee;font-weight:750;line-height:1.3;overflow-wrap:anywhere}.dashboard-state-value.good{color:#39c985}.dashboard-state-value.warn{color:#d5b66b}.dashboard-state-value.bad{color:#e77b7b}.dashboard-state:after{content:"";display:block;height:4px;border-radius:4px;background:#3a3a3a}.dashboard-state:first-child:after{background:#39c985}
-.dashboard-history-section{background:#1b1b1b;border:1px solid #303030;border-radius:16px;padding:16px 17px}.dashboard-history-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:13px;margin-bottom:2px;border-bottom:none}.dashboard-history-head h2{font-size:18px;line-height:1.3;margin:0;color:#eee}.dashboard-history-head>span{font-size:10px;letter-spacing:.13em;color:#929292;white-space:nowrap}
-.dashboard-history{display:flex;flex-direction:column;gap:0}.dashboard-commit{position:relative;display:grid;grid-template-columns:38px minmax(0,1fr);column-gap:13px;padding:17px 0 18px;min-width:0;border:0;border-radius:0;background:transparent}.dashboard-commit:not(:last-child){border-bottom:1px solid #383838}.dashboard-commit-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#292929;color:#aab8c9}.dashboard-commit-icon svg{display:block;width:19px;height:19px;min-width:19px;min-height:19px;flex:0 0 19px;align-self:center;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;overflow:visible}.dashboard-commit-content{min-width:0}.dashboard-commit-message{font-size:14px;line-height:1.4;font-weight:750;color:#eee;overflow-wrap:anywhere}.dashboard-commit-date{display:block;font-size:12px;color:#a0a0a0;margin-top:5px}.dashboard-commit-meta{font-size:12px;color:#898989;margin-top:7px;line-height:1.45;overflow-wrap:anywhere}.dashboard-commit-files{display:flex;flex-direction:column;gap:4px;margin-top:7px}.dashboard-commit-file{display:block;max-width:100%;font-size:12px;line-height:1.4;color:#b5b5b5;overflow-wrap:anywhere}.dashboard-commit-link{display:inline-flex;align-items:center;gap:6px;margin-top:9px;color:#c5c5c5;font-size:12px;line-height:1.4;font-weight:700;text-decoration:none}.dashboard-commit-link:hover{color:#fff;text-decoration:underline}.dashboard-empty{padding:18px 0;color:#999;font-size:13px;line-height:1.5}.dashboard-all-history{display:flex;justify-content:center;align-items:center;gap:7px;margin-top:3px;padding-top:14px;border-top:1px solid #383838;color:#c6c6c6;font-size:12px;font-weight:700;text-decoration:none}.dashboard-all-history:hover{color:#fff}
-@media(max-width:520px){#titleCard{padding:14px}.dashboard-head{align-items:flex-start;gap:10px;margin-bottom:18px}.dashboard-head h2{font-size:18px}.dashboard-refresh{min-height:42px;padding:0 12px;gap:8px;font-size:13px}.dashboard-refresh svg{width:19px;height:19px}.project-connection{padding:15px 14px}.project-main{gap:11px}.project-github-mark{width:54px;height:54px;flex-basis:54px}.project-identity strong{font-size:20px}.dashboard-overall{padding:14px}.dashboard-status-grid{gap:7px}.dashboard-state{min-height:92px;padding:10px 9px}.dashboard-state-label{font-size:11px}.dashboard-state-value{font-size:12px}.dashboard-history-section{padding:14px 13px}.dashboard-history-head h2{font-size:16px}.dashboard-commit{grid-template-columns:34px minmax(0,1fr);column-gap:10px;padding:16px 0 17px}.dashboard-commit-icon{width:34px;height:34px}.dashboard-commit-message{font-size:14px}.dashboard-commit-date,.dashboard-commit-meta,.dashboard-commit-file{font-size:11px}}
-@media(max-width:360px){.dashboard-refresh{padding:0 9px;gap:6px}.dashboard-refresh span{font-size:12px}.dashboard-status-grid{grid-template-columns:1fr}.dashboard-state{min-height:74px}}
-
+/* Главная xAdmin: обзор состояния и история GitHub */
+.dashboard-head,.dashboard-history-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;min-width:0}
+.dashboard-head h2,.dashboard-history-head h2{margin-bottom:0}
+.dashboard-subtitle{font-size:12px;color:var(--muted);line-height:1.45;margin-top:5px;overflow-wrap:anywhere}
+.dashboard-refresh{flex:0 0 auto;min-width:0;padding:8px 11px;font-size:12px}
+.dashboard-refresh svg{flex-shrink:0}
+.dashboard-status-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0 24px}
+.dashboard-state{min-width:0;padding:13px;border:1px solid var(--border);border-radius:10px;background:var(--panel2);display:flex;flex-direction:column;gap:9px}
+.dashboard-state-label{font-size:12px;color:var(--muted);font-weight:600}
+.dashboard-state-value{font-size:14px;color:var(--text);font-weight:650;overflow-wrap:anywhere}
+.dashboard-state-value.good{color:var(--good)}
+.dashboard-state-value.warn{color:var(--star)}
+.dashboard-state-value.bad{color:var(--bad)}
+.dashboard-history-head{padding-top:2px;margin-bottom:12px}
+.dashboard-history{display:flex;flex-direction:column;gap:9px}
+.dashboard-commit{padding:12px;border:1px solid var(--border);border-radius:9px;background:var(--panel2);min-width:0}
+.dashboard-commit-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.dashboard-commit-message{font-size:13px;line-height:1.4;font-weight:650;color:var(--text);overflow-wrap:anywhere;min-width:0}
+.dashboard-commit-date{font-size:11px;color:var(--muted);white-space:nowrap;flex:0 0 auto}
+.dashboard-commit-meta{font-size:11px;color:var(--muted);margin-top:6px;overflow-wrap:anywhere}
+.dashboard-commit-files{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.dashboard-commit-file{display:inline-block;max-width:100%;padding:4px 7px;border-radius:6px;background:var(--bg);border:1px solid var(--border);font:11px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted);overflow-wrap:anywhere}
+.dashboard-commit-folder{display:inline-block;align-self:center;font:11px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted);overflow-wrap:anywhere}
+.dashboard-commit-link{display:inline-flex;margin-top:9px;color:var(--accent);font-size:12px;font-weight:650;text-decoration:none}
+.dashboard-commit-link:hover{text-decoration:underline}
+.dashboard-empty{padding:14px;border:1px dashed var(--border);border-radius:9px;color:var(--muted);font-size:13px;line-height:1.5}
+@media(max-width:520px){.dashboard-head{align-items:flex-start}.dashboard-status-grid{gap:8px;margin:14px 0 20px}.dashboard-state{padding:11px}.dashboard-commit-top{flex-direction:column;gap:4px}.dashboard-commit-date{white-space:normal}.dashboard-refresh{padding:8px}.dashboard-refresh{font-size:0}.dashboard-refresh svg{width:19px;height:19px}}
 
 </style>
 </head>
@@ -316,7 +322,7 @@ body.drawer-open{overflow:hidden}
   <div class="admin-drawer-head"><div><span class="admin-drawer-kicker">xAdmin</span><strong>Навигация</strong></div><button type="button" class="admin-drawer-close" id="adminDrawerClose" aria-label="Закрыть меню"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="admin-drawer-links">
     <button type="button" data-drawer-section="titleCard"><span class="drawer-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M3.5 9h17M9 9v11.5"/></svg></span><span>Главная</span></button>
-    <button type="button" data-drawer-section="globalSettingsCard"><span class="drawer-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3"/><path d="M2 14h4M10 8h4M18 16h4"/></svg></span><span>Глобальные настройки</span></button>
+    <button type="button" data-drawer-section="globalSettingsCard"><span class="drawer-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="2" fill="currentColor" stroke="none"/><circle cx="8" cy="18" r="2" fill="currentColor" stroke="none"/></svg></span><span>Глобальные настройки</span></button>
     <button type="button" data-drawer-section="content"><span class="drawer-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span>Контент и файлы</span></button>
   </div>
   <div class="admin-drawer-foot">Панель управления xAdmin</div>
@@ -373,27 +379,29 @@ body.drawer-open{overflow:hidden}
 
   <div class="card hidden" id="titleCard">
     <div class="dashboard-head">
-      <div class="dashboard-heading-copy">
-        <h2>Состояние системы</h2>
-        <div class="dashboard-subtitle">Обзор подключённого проекта</div>
+      <div>
+        <h2 style="margin-bottom:5px;">Состояние системы</h2>
+        <div class="dashboard-subtitle" id="dashboardRepoLabel">Состояние подключённого проекта</div>
       </div>
-      <button class="btn dashboard-refresh" type="button" id="dashboardRefreshBtn" aria-label="Обновить главную" title="Обновить">
-        <svg class="dashboard-refresh-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
-        <span>Обновить</span>
+      <button class="btn btn-dark dashboard-refresh" type="button" id="dashboardRefreshBtn" aria-label="Обновить главную" title="Обновить">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.4-3"/></svg>
+        Обновить
       </button>
     </div>
-    <section class="project-connection" aria-label="Подключение проекта">
-      <div class="project-connection-top"><span>PROJECT CONNECTION</span><b class="online-badge" id="dashboardProjectOnline">CHECKING</b></div>
-      <div class="project-main">
-        <div class="project-github-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="31" height="31" fill="currentColor"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.75 2.1 3.38 1.5.1-.72.39-1.21.7-1.49-2.48-.28-5.08-1.24-5.08-5.51 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.67.11 2.95.72.78 1.15 1.77 1.15 2.99 0 4.28-2.61 5.23-5.1 5.5.4.35.75 1.02.75 2.06v3.05c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg></div>
-        <div class="project-identity"><strong id="dashboardRepoLabel">Consultant</strong><span id="dashboardRepoOwner">ConsultantCloud</span></div>
-        <a class="project-open-link" id="dashboardRepoLink" href="https://github.com/ConsultantCloud/Consultant" target="_blank" rel="noopener noreferrer" aria-label="Открыть репозиторий"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+    <div class="dashboard-status-grid" id="dashboardStatusGrid">
+      <div class="dashboard-state"><span class="dashboard-state-label">GitHub</span><b class="dashboard-state-value">Проверка…</b></div>
+      <div class="dashboard-state"><span class="dashboard-state-label">Уведомления</span><b class="dashboard-state-value">Проверка…</b></div>
+      <div class="dashboard-state"><span class="dashboard-state-label">Технические работы</span><b class="dashboard-state-value">Проверка…</b></div>
+    </div>
+    <div class="dashboard-history-head">
+      <div>
+        <h2 style="margin:0;">Последние изменения</h2>
+        <div class="dashboard-subtitle">История сохранений из GitHub</div>
       </div>
-      <div class="project-connection-bottom"><span class="project-branch"><svg class="project-branch-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg><span id="dashboardRepoBranch">main</span></span><span class="project-connected" id="dashboardProjectState">● Подключение…</span></div>
-    </section>
-    <section class="dashboard-overall" aria-live="polite"><div class="dashboard-overall-top"><strong id="dashboardOverallState">Проверка проекта…</strong><b class="online-badge" id="dashboardOverallBadge">CHECKING</b></div><p id="dashboardOverallDescription">Проверяем доступ к репозиторию GitHub.</p></section>
-    <div class="dashboard-status-grid" id="dashboardStatusGrid"><div class="dashboard-state"><span class="dashboard-state-label">GitHub</span><b class="dashboard-state-value">Проверка…</b></div><div class="dashboard-state"><span class="dashboard-state-label">Уведомления</span><b class="dashboard-state-value">Нет данных</b></div><div class="dashboard-state"><span class="dashboard-state-label">Технические работы</span><b class="dashboard-state-value">Нет данных</b></div></div>
-    <section class="dashboard-history-section"><div class="dashboard-history-head"><h2>Последние изменения</h2><span>GITHUB HISTORY</span></div><div class="dashboard-history" id="dashboardHistory"><div class="dashboard-empty">Загрузка истории GitHub…</div></div><a class="dashboard-all-history" id="dashboardAllHistory" href="https://github.com/ConsultantCloud/Consultant/commits/main" target="_blank" rel="noopener noreferrer">Открыть всю историю <span aria-hidden="true">↗</span></a></section>
+    </div>
+    <div class="dashboard-history" id="dashboardHistory">
+      <div class="dashboard-empty">Загрузка истории GitHub…</div>
+    </div>
   </div>
 
   <div class="card hidden" id="globalSettingsCard">
@@ -3112,41 +3120,45 @@ function dashboardState(label,value,kind=''){
   return `<div class="dashboard-state"><span class="dashboard-state-label">${esc(label)}</span><b class="dashboard-state-value ${kind}">${esc(value)}</b></div>`;
 }
 function dashboardDate(value){
-  const d=new Date(value);if(!Number.isFinite(d.getTime()))return 'Дата неизвестна';
+  const d=new Date(value);
+  if(!Number.isFinite(d.getTime()))return 'Дата неизвестна';
   return d.toLocaleString('ru-RU',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
 }
 async function refreshDashboard(force=false){
   if(!cfg.siteRepo||!cfg.token)return;
   if(!force&&Date.now()-dashboardLoadedAt<60000)return;
-  const grid=$('dashboardStatusGrid'),history=$('dashboardHistory');if(!grid||!history)return;
+  const grid=$('dashboardStatusGrid'),history=$('dashboardHistory');
+  if(!grid||!history)return;
   dashboardLoadedAt=Date.now();
-  const repo=cfg.siteRepo,parts=repo.split('/'),owner=parts[0]||'',name=parts[1]||repo;
-  $('dashboardRepoLabel').textContent=name;$('dashboardRepoOwner').textContent=owner;
-  const repoUrl=`https://github.com/${repo}`;$('dashboardRepoLink').href=repoUrl;
+  $('dashboardRepoLabel').textContent=cfg.siteRepo;
   history.innerHTML='<div class="dashboard-empty">Загрузка истории GitHub…</div>';
   try{
-    const metaResponse=await ghFetch(`https://api.github.com/repos/${repo}`);
-    if(!metaResponse.ok)throw new Error(`GitHub API вернул ${metaResponse.status}`);
-    const meta=await metaResponse.json();const branch=meta.default_branch||'main';
-    $('dashboardRepoBranch').textContent=branch;$('dashboardAllHistory').href=`${repoUrl}/commits/${encodeURIComponent(branch)}`;
-    const commitsResponse=await ghFetch(`https://api.github.com/repos/${repo}/commits?per_page=5`);
-    if(!commitsResponse.ok)throw new Error(`GitHub API вернул ${commitsResponse.status}`);
-    const commits=await commitsResponse.json();
-    $('dashboardProjectOnline').textContent='ONLINE';$('dashboardOverallBadge').textContent='ONLINE';
-    $('dashboardProjectState').textContent='● Подключён';$('dashboardOverallState').textContent='Проект подключён';$('dashboardOverallDescription').textContent='Доступ к репозиторию GitHub подтверждён.';
-    grid.innerHTML=dashboardState('GitHub','Активен','good')+dashboardState('Уведомления','Нет данных')+dashboardState('Технические работы','Нет данных');
-    if(!Array.isArray(commits)||!commits.length){history.innerHTML='<div class="dashboard-empty">В репозитории пока нет сохранённых изменений.</div>';return;}
-    const details=await Promise.all(commits.slice(0,5).map(async item=>{try{const r=await ghFetch(`https://api.github.com/repos/${repo}/commits/${item.sha}`);if(!r.ok)return {files:[]};const d=await r.json();return {files:Array.isArray(d.files)?d.files.slice(0,5).map(f=>f.filename):[]};}catch(e){return {files:[]};}}));
+    const response=await ghFetch(`https://api.github.com/repos/${cfg.siteRepo}/commits?per_page=5`);
+    if(!response.ok)throw new Error(`GitHub API вернул ${response.status}`);
+    const commits=await response.json();
+    if(!Array.isArray(commits)||!commits.length){
+      history.innerHTML='<div class="dashboard-empty">В репозитории пока нет сохранённых изменений.</div>';
+      return;
+    }
+    const details=await Promise.all(commits.slice(0,5).map(async item=>{
+      try{
+        const r=await ghFetch(`https://api.github.com/repos/${cfg.siteRepo}/commits/${item.sha}`);
+        if(!r.ok)return {files:[]};
+        const d=await r.json();
+        return {files:Array.isArray(d.files)?d.files.slice(0,5).map(f=>f.filename):[]};
+      }catch(e){return {files:[]};}
+    }));
     history.innerHTML=commits.slice(0,5).map((item,index)=>{
-      const commit=item.commit||{},message=String(commit.message||'Изменение без описания').split('\n')[0];
-      const author=item.author?.login||commit.author?.name||'Неизвестный автор',date=dashboardDate(commit.author?.date||commit.committer?.date),files=details[index]?.files||[];
-      const fileMarkup=files.length?`<div class="dashboard-commit-files">${files.map(file=>`<span class="dashboard-commit-file">${esc(file)}</span>`).join('')}</div>`:'';
+      const commit=item.commit||{};
+      const message=String(commit.message||'Изменение без описания').split('\n')[0];
+      const author=item.author?.login||commit.author?.name||'Неизвестный автор';
+      const date=dashboardDate(commit.author?.date||commit.committer?.date);
+      const files=details[index]?.files||[];
+      const fileMarkup=files.length?`<div class="dashboard-commit-files">${files.map(file=>{const parts=String(file).split('/').filter(Boolean);const name=parts.pop()||String(file);const folder=parts.join(' ');return `${folder?`<span class="dashboard-commit-folder">${esc(folder)}</span>`:''}<span class="dashboard-commit-file">${esc(name)}</span>`;}).join('')}</div>`:'';
       const url=/^https:\/\/github\.com\/[^/]+\/[^/]+\/commit\/[a-f0-9]+$/i.test(item.html_url||'')?item.html_url:'#';
-      return `<article class="dashboard-commit"><div class="dashboard-commit-icon" aria-hidden="true"><svg class="dashboard-commit-timeline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 5h12M4 12h10m-2 7h8"/></svg></div><div class="dashboard-commit-content"><div class="dashboard-commit-message">${esc(message)}</div><time class="dashboard-commit-date">${esc(date)}</time><div class="dashboard-commit-meta">Автор: ${esc(author)} · ${esc(String(item.sha||'').slice(0,7))}</div>${fileMarkup}<a class="dashboard-commit-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Открыть изменение <span aria-hidden="true">→</span></a></div></article>`;
+      return `<article class="dashboard-commit"><div class="dashboard-commit-top"><div class="dashboard-commit-message">${esc(message)}</div><time class="dashboard-commit-date">${esc(date)}</time></div><div class="dashboard-commit-meta">Автор: ${esc(author)} · ${esc(String(item.sha||'').slice(0,7))}</div>${fileMarkup}<a class="dashboard-commit-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Открыть изменение</a></article>`;
     }).join('');
   }catch(error){
-    $('dashboardProjectOnline').textContent='OFFLINE';$('dashboardOverallBadge').textContent='OFFLINE';$('dashboardProjectState').textContent='● Недоступен';$('dashboardOverallState').textContent='Нет подключения';$('dashboardOverallDescription').textContent='Не удалось подтвердить доступ к репозиторию GitHub.';
-    grid.innerHTML=dashboardState('GitHub','Недоступен','bad')+dashboardState('Уведомления','—')+dashboardState('Технические работы','—');
     history.innerHTML=`<div class="dashboard-empty">Не удалось загрузить историю GitHub: ${esc(error.message||'ошибка запроса')}. Проверьте подключение и права токена.</div>`;
   }
 }
